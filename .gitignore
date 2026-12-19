@@ -1,0 +1,6 @@
+/dist/
+/storage/*.json
+/storage/.htaccess
+*.log
+.DS_Store
+Thumbs.db

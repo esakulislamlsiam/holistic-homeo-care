@@ -7,7 +7,10 @@ require_once __DIR__ . '/includes/functions.php';
 
 $activePage = 'about';
 $pageTitle  = t('navAbout') . ' | ' . t('brandName');
-$portrait   = asset_url(get_doctor_portrait());
+$pageDescription = is_bn()
+    ? 'ডাঃ মোঃ শামীম খান — ডি.এইচ.এম.এস (ঢাকা), এম.এস.সি (প্রাণী বিদ্যা), প্রভাষক (শামসুর রহমান শরীফ হোমিওপ্যাথিক মেডিকেল কলেজ), ভারতে উন্নত প্রশিক্ষণপ্রাপ্ত ও গভঃ রেজিঃ ২৬৯১৫।'
+    : 'Dr. Md. Shamim Khan (DHMS Dhaka, M.Sc. Zoology), Lecturer & Govt. Reg. 26915 Classical Homeopathic Physician trained in India, serving Pabna & online patients.';
+$portrait   = optimized_asset_url(get_doctor_portrait());
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -24,6 +27,7 @@ require __DIR__ . '/includes/header.php';
             <div class="lg:col-span-5">
                 <div class="bg-white rounded-3xl p-4 shadow-lg border border-brandBlue/15">
                     <img src="<?= e($portrait) ?>" alt="<?= e(t('doctorFullName')) ?>"
+                         width="760" height="1013" fetchpriority="high" decoding="async"
                          class="doctor-portrait w-full rounded-2xl aspect-[4/5] object-cover object-top">
                     <div class="mt-4 p-4 bg-mint-soft rounded-2xl border border-forest/10 space-y-2.5 text-sm">
                         <div class="flex items-center gap-2.5">

@@ -8,6 +8,9 @@ require_once __DIR__ . '/includes/services_data.php';
 
 $activePage = 'gallery';
 $pageTitle  = t('navGallery') . ' | ' . t('brandName');
+$pageDescription = is_bn()
+    ? 'হলিস্টিক হোমিও কেয়ারের আসল রোগী সুস্থতার কেস গ্যালারি — ১৫টি ক্লিনিক্যাল ছবি ও ৭টি রোগীর ভিডিও অভিজ্ঞতা (একজিমা, চর্মরোগ, ক্ষত ও শিশু রোগ)।'
+    : 'Real patient recovery gallery at Holistic Homeo Care — 15 clinical case photographs and 7 patient case videos covering eczema, chronic skin care, ulcers & pediatrics.';
 $caseMedia  = get_case_media();
 
 require __DIR__ . '/includes/header.php';
@@ -37,7 +40,7 @@ require __DIR__ . '/includes/header.php';
                 <?php foreach ($caseMedia['videos'] as $vid): ?>
                     <div class="bg-white rounded-3xl p-4 border border-mint shadow-sm flex flex-col justify-between">
                         <div class="rounded-2xl overflow-hidden bg-black aspect-[9/14] max-h-96 w-full">
-                            <video controls preload="none" poster="<?= e(asset_url($vid['poster'])) ?>" class="w-full h-full object-cover">
+                            <video controls preload="none" poster="<?= e(optimized_asset_url($vid['poster'])) ?>" class="w-full h-full object-cover">
                                 <source src="<?= e(asset_url($vid['file'])) ?>" type="video/mp4">
                             </video>
                         </div>
@@ -88,7 +91,7 @@ require __DIR__ . '/includes/header.php';
                     <div data-gallery-card data-cat="<?= e($ph['cat']) ?>"
                          class="bg-white rounded-2xl p-3 border border-mint shadow-sm hover:shadow-lg transition-all">
                         <a href="<?= e($imgSrc) ?>" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden aspect-[4/3] bg-gray-100">
-                            <img src="<?= e($imgSrc) ?>" alt="<?= e($caption) ?>" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform">
+                            <img src="<?= e(media_thumb_url($ph)) ?>" alt="<?= e($caption) ?>" width="480" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform">
                         </a>
                         <p class="font-heading font-semibold text-xs text-charcoal mt-2.5 px-1"><?= e($caption) ?></p>
                     </div>

@@ -8,6 +8,9 @@ require_once __DIR__ . '/includes/services_data.php';
 
 $activePage = 'services';
 $pageTitle  = t('navServices') . ' | ' . t('brandName');
+$pageDescription = is_bn()
+    ? 'জটিল ও দীর্ঘমেয়াদি রোগ, স্ত্রী রোগ (PCOS, অনিয়মিত মাসিক), শিশু রোগ, বাত-ব্যথা, অ্যালার্জি ও যৌন স্বাস্থ্যের ক্লাসিক্যাল হোমিওপ্যাথিক চিকিৎসা বিভাগসমূহ।'
+    : 'Specialized classical homeopathy departments for chronic diseases, gynecology & PCOS, pediatrics & immunity, sexual health and infertility care.';
 $services   = get_services_catalog();
 
 require __DIR__ . '/includes/header.php';

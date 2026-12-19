@@ -1,38 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://holistichomeobd.com/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holistichomeobd.com/" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/about.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/about.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/about.php" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/services.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/services.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/services.php" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/gallery.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/gallery.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/gallery.php" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/appointment.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/appointment.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/appointment.php" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/track.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/track.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/track.php" />
   </url>
   <url>
     <loc>https://holistichomeobd.com/contact.php</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://holistichomeobd.com/contact.php" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://holistichomeobd.com/en/contact.php" />
   </url>
 </urlset>

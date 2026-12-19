@@ -9,10 +9,31 @@ require_once __DIR__ . '/includes/services_data.php';
 
 $activePage = 'home';
 $pageTitle  = t('brandName') . ' | ' . t('doctorFullName');
+$pageDescription = is_bn()
+    ? 'হলিস্টিক হোমিও কেয়ার, গয়েশপুর বাজার, পাবনা — ডাঃ মোঃ শামীম খান (ডি.এইচ.এম.এস, প্রভাষক)। অ্যালার্জি, চর্মরোগ, একজিমা, বাত-ব্যথা, মাইগ্রেন, স্ত্রী রোগ ও শিশু রোগের ক্লাসিক্যাল হোমিওপ্যাথিক চিকিৎসা ও অনলাইন সিরিয়াল।'
+    : 'Holistic Homeo Care, Gayeshpur Bazar, Pabna — Dr. Md. Shamim Khan (DHMS, Lecturer). Classical side-effect-free homeopathy for chronic allergies, skin, eczema, arthritis, gynecology & child care.';
 $services   = get_services_catalog();
 $reviews    = get_reviews(true);
 $faqs       = get_faqs();
-$portrait   = asset_url(get_doctor_portrait());
+$portraitPath = get_doctor_portrait();
+$portrait     = optimized_asset_url($portraitPath);
+$faqEntities  = [];
+foreach ($faqs as $f) {
+    $faqEntities[] = [
+        '@type' => 'Question',
+        'name'  => is_bn() ? $f['q_bn'] : $f['q_en'],
+        'acceptedAnswer' => [
+            '@type' => 'Answer',
+            'text'  => is_bn() ? $f['a_bn'] : $f['a_en'],
+        ],
+    ];
+}
+$extraJsonLd = [
+    [
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqEntities,
+    ],
+];
 
 // Handle optional review submission on home page
 $reviewSuccess = false;
@@ -94,6 +115,8 @@ require __DIR__ . '/includes/header.php';
                         <div class="relative rounded-t-[6rem] rounded-b-2xl overflow-hidden bg-mint-soft aspect-[4/5] border border-brandBlue/15">
                             <img src="<?= e($portrait) ?>"
                                  alt="<?= e(t('doctorFullName')) ?>"
+                                 width="760" height="1013"
+                                 fetchpriority="high" decoding="async"
                                  class="doctor-portrait w-full h-full object-cover object-top">
                             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-dark/95 via-forest/80 to-transparent pt-16 pb-4 px-4 text-white text-center">
                                 <h3 class="font-heading font-bold text-xl"><?= e(t('doctorFullName')) ?></h3>
@@ -326,6 +349,8 @@ require __DIR__ . '/includes/header.php';
             <div class="lg:col-span-5">
                 <img src="<?= e($portrait) ?>"
                      alt="<?= e(t('doctorFullName')) ?>"
+                     width="760" height="1013"
+                     loading="lazy" decoding="async"
                      class="w-full max-w-sm mx-auto rounded-3xl shadow-xl border-4 border-white ring-1 ring-brandBlue/20 object-cover object-top aspect-[4/5]">
             </div>
             <div class="lg:col-span-7 space-y-4">
@@ -368,7 +393,7 @@ require __DIR__ . '/includes/header.php';
             <?php foreach (array_slice($caseMedia['videos'], 0, 3) as $vid): ?>
                 <div class="bg-mint-soft rounded-3xl p-4 border border-mint shadow-sm flex flex-col justify-between">
                     <div class="rounded-2xl overflow-hidden bg-black aspect-[9/14] max-h-80 mx-auto w-full">
-                        <video controls preload="none" poster="<?= e(asset_url($vid['poster'])) ?>" class="w-full h-full object-cover">
+                        <video controls preload="none" poster="<?= e(optimized_asset_url($vid['poster'])) ?>" class="w-full h-full object-cover">
                             <source src="<?= e(asset_url($vid['file'])) ?>" type="video/mp4">
                         </video>
                     </div>
@@ -389,8 +414,8 @@ require __DIR__ . '/includes/header.php';
             <?php foreach (array_slice($caseMedia['photos'], 0, 4) as $ph): ?>
                 <a href="<?= e(page_url('gallery')) ?>" class="group bg-mint-soft rounded-2xl p-2.5 border border-mint hover:border-brandBlue/30 hover:shadow-md transition-all">
                     <div class="rounded-xl overflow-hidden aspect-[4/3] bg-gray-100">
-                        <img src="<?= e(asset_url($ph['file'])) ?>" alt="<?= e(is_bn() ? $ph['title_bn'] : $ph['title_en']) ?>"
-                             loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        <img src="<?= e(media_thumb_url($ph)) ?>" alt="<?= e(is_bn() ? $ph['title_bn'] : $ph['title_en']) ?>"
+                             width="480" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
                     </div>
                     <p class="font-heading font-semibold text-xs text-charcoal mt-2 px-1 line-clamp-2">
                         <?= e(is_bn() ? $ph['title_bn'] : $ph['title_en']) ?>

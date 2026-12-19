@@ -51,6 +51,47 @@ function asset_url(string $relPath): string
 }
 
 /**
+ * Prefer a smaller pre-generated .webp sibling if present on disk.
+ */
+function optimized_asset_url(string $relPath): string
+{
+    $clean = ltrim($relPath, '/');
+    $webpRel = preg_replace('/\.(jpe?g|png)$/i', '.webp', $clean);
+    if ($webpRel !== null && $webpRel !== $clean && is_file(BASE_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $webpRel))) {
+        return asset_url($webpRel);
+    }
+    return asset_url($clean);
+}
+
+/**
+ * Return lightweight WebP thumbnail URL for clinical gallery photos, falling back to original.
+ */
+function media_thumb_url(array $photo): string
+{
+    $id = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($photo['id'] ?? ''));
+    if ($id !== '') {
+        $thumbRel = 'assets/images/thumbs/' . $id . '.webp';
+        if (is_file(BASE_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $thumbRel))) {
+            return asset_url($thumbRel);
+        }
+    }
+    return asset_url((string) ($photo['file'] ?? ''));
+}
+
+/**
+ * Append filemtime query string for static CSS/JS cache busting.
+ */
+function versioned_asset_url(string $relPath): string
+{
+    $url = asset_url($relPath);
+    $full = BASE_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, ltrim($relPath, '/'));
+    if (is_file($full)) {
+        return $url . '?v=' . filemtime($full);
+    }
+    return $url;
+}
+
+/**
  * Generate language toggle URL preserving current page.
  */
 function lang_switch_url(string $targetLang): string

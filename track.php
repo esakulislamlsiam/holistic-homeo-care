@@ -9,6 +9,9 @@ require_once __DIR__ . '/includes/services_data.php';
 
 $activePage = 'track';
 $pageTitle  = t('navTrack') . ' | ' . t('brandName');
+$pageDescription = is_bn()
+    ? 'আপনার সিরিয়াল কোড বা মোবাইল নম্বর দিয়ে হলিস্টিক হোমিও কেয়ারের লাইভ অ্যাপয়েন্টমেন্ট সিরিয়াল স্ট্যাটাস যাচাই করুন।'
+    : 'Track your live appointment serial status at Holistic Homeo Care using your serial code or mobile number.';
 
 $query   = trim((string) ($_GET['q'] ?? ''));
 $results = (!STATIC_EXPORT && $query !== '') ? find_appointments_by_query($query) : [];

@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body.lang-bn { font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, -apple-system, sans-serif; }
+body.lang-bn h1, body.lang-bn h2, body.lang-bn h3, body.lang-bn h4, body.lang-bn .font-heading { font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif; }
+body.lang-en { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en h4, body.lang-en .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+.doctor-portrait {
+    filter: brightness(1.02) contrast(1.04) saturate(1.03);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.doctor-portrait:hover { transform: scale(1.025); }
+
+.nav-link { position: relative; transition: color 0.2s ease; }
+.nav-link.active { color: #2B8A4E; font-weight: 700; }
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2B8A4E, #267BC0, #C85232);
+    border-radius: 999px;
+}
+
+.hero-pattern {
+    background-color: #F5FAF7;
+    background-image:
+        radial-gradient(rgba(43, 138, 78, 0.12) 1px, transparent 1px),
+        radial-gradient(rgba(38, 123, 192, 0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; padding: 0 !important; }
+    .print-only-card { box-shadow: none !important; border: 2px solid #2B8A4E !important; }
+}

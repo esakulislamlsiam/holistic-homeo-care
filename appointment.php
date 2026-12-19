@@ -9,6 +9,9 @@ require_once __DIR__ . '/includes/services_data.php';
 
 $activePage = 'appointment';
 $pageTitle  = t('navAppointment') . ' | ' . t('brandName');
+$pageDescription = is_bn()
+    ? 'ডাঃ মোঃ শামীম খানের অনলাইন অ্যাপয়েন্টমেন্ট ও ডিজিটাল সিরিয়াল টোকেন নিন। নতুন রোগী ৩০০ টাকা, পুরাতন ২০০ টাকা ও অনলাইন ভিডিও পরামর্শ ৫০০ টাকা।'
+    : 'Book an online appointment and receive an instant digital serial token with Dr. Md. Shamim Khan at Holistic Homeo Care, Pabna or via video call.';
 
 $bookedRecord = null;
 $errors       = [];
@@ -109,7 +112,7 @@ require __DIR__ . '/includes/header.php';
             <!-- Instant Printable Digital Serial Receipt -->
             <div class="bg-white rounded-3xl shadow-xl border-2 border-forest/30 p-6 sm:p-10 print-only-card">
                 <div class="text-center space-y-3 pb-6 border-b border-dashed border-gray-300">
-                    <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>" class="w-16 h-16 mx-auto rounded-full object-contain">
+                    <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>" width="64" height="64" decoding="async" class="w-16 h-16 mx-auto rounded-full object-contain">
                     <h1 class="font-heading font-bold text-2xl sm:text-3xl text-forest">
                         <?= is_bn() ? 'সিরিয়াল বুকিং সফল হয়েছে!' : 'Appointment Serial Confirmed!' ?>
                     </h1>

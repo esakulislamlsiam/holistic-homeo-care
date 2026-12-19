@@ -4,18 +4,101 @@ declare(strict_types=1);
 /**
  * Shared Site Header & Navigation
  * Expected variables before include:
- *   $activePage (string): home|about|services|appointment|track|contact|admin
- *   $pageTitle  (string): Optional custom title
+ *   $activePage      (string): home|about|services|gallery|appointment|track|contact|admin
+ *   $pageTitle       (string): Optional custom title
+ *   $pageDescription (string): Optional custom SEO description
+ *   $extraJsonLd     (array):  Optional extra JSON-LD graph nodes (e.g. FAQPage)
  */
 $activePage = $activePage ?? 'home';
-$pageTitle = $pageTitle ?? (t('brandName') . ' | ' . t('doctorShortName'));
+$pageTitle = $pageTitle ?? (t('brandName') . ' | ' . t('doctorFullName'));
 $chamberStatus = get_chamber_status();
 $isStatic = STATIC_EXPORT;
 $siteHost = preg_replace('#^https?://#i', '', trim((string) clinic_cfg('website', 'holistichomeobd.com')));
 $siteOrigin = 'https://' . rtrim($siteHost !== '' ? $siteHost : 'holistichomeobd.com', '/');
 $canonicalPath = ($activePage === 'home' ? '/' : '/' . $activePage . ($isStatic ? '.html' : '.php'));
-$canonicalUrl = $siteOrigin . (is_bn() ? '' : '/en') . $canonicalPath;
-$pageDesc = t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustChamberText');
+$bnUrl = $siteOrigin . $canonicalPath;
+$enUrl = $siteOrigin . '/en' . $canonicalPath;
+$canonicalUrl = is_bn() ? $bnUrl : $enUrl;
+$pageDesc = $pageDescription ?? (t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustChamberText'));
+$fees = clinic_cfg('fees', CLINIC_CONFIG['fees']);
+$ogImage = $siteOrigin . '/' . ltrim(get_doctor_portrait(), '/');
+$robotsContent = ($activePage === 'admin') ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+
+$fontHref = is_bn()
+    ? 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
+
+$schemaGraph = [
+    [
+        '@type' => 'MedicalClinic',
+        '@id'   => $siteOrigin . '/#clinic',
+        'name'  => t('brandName'),
+        'alternateName' => 'Holistic Homeo Care',
+        'url'   => $siteOrigin . '/',
+        'logo'  => $siteOrigin . '/assets/images/logo.png',
+        'image' => $ogImage,
+        'description' => t('heroSubtitle'),
+        'telephone' => ['+88' . clinic_cfg('phone_primary'), '+88' . clinic_cfg('phone_sec')],
+        'email' => clinic_cfg('email'),
+        'priceRange' => ($fees['followup'] ?? 200) . '-' . ($fees['online'] ?? 500) . ' BDT',
+        'medicalSpecialty' => 'Homeopathic',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Gayeshpur Bazar',
+            'addressLocality' => 'Pabna',
+            'addressRegion' => 'Rajshahi',
+            'addressCountry' => 'BD',
+        ],
+        'openingHoursSpecification' => [
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Saturday', 'Monday', 'Wednesday'],
+                'opens' => '09:00',
+                'closes' => '13:00',
+            ],
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+                'opens' => '15:00',
+                'closes' => '20:00',
+            ],
+        ],
+        'founder' => ['@id' => $siteOrigin . '/#physician'],
+    ],
+    [
+        '@type' => 'Physician',
+        '@id'   => $siteOrigin . '/#physician',
+        'name'  => t('doctorFullName'),
+        'alternateName' => 'Dr. Md. Shamim Khan',
+        'jobTitle' => t('aboutDesignation'),
+        'description' => t('trustDegreeText') . '. ' . t('trustTrainingText'),
+        'image' => $ogImage,
+        'url' => $siteOrigin . '/about' . ($isStatic ? '.html' : '.php'),
+        'medicalSpecialty' => 'Homeopathic Medicine',
+        'worksFor' => ['@id' => $siteOrigin . '/#clinic'],
+    ],
+    [
+        '@type' => 'WebSite',
+        '@id'   => $siteOrigin . '/#website',
+        'url'   => $siteOrigin . '/',
+        'name'  => t('brandName'),
+        'inLanguage' => is_bn() ? 'bn-BD' : 'en-US',
+    ],
+];
+if ($activePage !== 'home' && $activePage !== 'admin') {
+    $schemaGraph[] = [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => t('navHome'), 'item' => $siteOrigin . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $pageTitle, 'item' => $canonicalUrl],
+        ],
+    ];
+}
+if (!empty($extraJsonLd) && is_array($extraJsonLd)) {
+    foreach ($extraJsonLd as $node) {
+        $schemaGraph[] = $node;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(APP_LANG) ?>" class="scroll-smooth">
@@ -23,111 +106,52 @@ $pageDesc = t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustCh
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
-    <link rel="icon" type="image/png" href="<?= e(asset_url('assets/images/logo.png')) ?>">
-    <link rel="canonical" href="<?= e($canonicalUrl) ?>">
     <meta name="description" content="<?= e($pageDesc) ?>">
+    <meta name="robots" content="<?= e($robotsContent) ?>">
+    <meta name="theme-color" content="#2B8A4E">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('assets/images/logo.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(asset_url('assets/images/logo.png')) ?>">
+    <link rel="canonical" href="<?= e($canonicalUrl) ?>">
+<?php if ($activePage !== 'admin'): ?>
+    <link rel="alternate" hreflang="bn" href="<?= e($bnUrl) ?>">
+    <link rel="alternate" hreflang="en" href="<?= e($enUrl) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= e($bnUrl) ?>">
+<?php endif; ?>
+
+    <!-- Open Graph & Twitter Card -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="<?= is_bn() ? 'bn_BD' : 'en_US' ?>">
     <meta property="og:site_name" content="<?= e(t('brandName')) ?>">
     <meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($pageDesc) ?>">
     <meta property="og:url" content="<?= e($canonicalUrl) ?>">
-    <meta property="og:image" content="<?= e($siteOrigin . '/assets/images/logo.png') ?>">
+    <meta property="og:image" content="<?= e($ogImage) ?>">
+    <meta property="og:image:alt" content="<?= e(t('doctorFullName') . ' — ' . t('brandName')) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($pageTitle) ?>">
+    <meta name="twitter:description" content="<?= e($pageDesc) ?>">
+    <meta name="twitter:image" content="<?= e($ogImage) ?>">
 
-    <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, Inter & Plus Jakarta Sans -->
+    <!-- Resource Hints & LCP Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<?php if ($activePage === 'home' || $activePage === 'about'): ?>
+    <link rel="preload" as="image" href="<?= e(optimized_asset_url(get_doctor_portrait())) ?>" fetchpriority="high">
+<?php endif; ?>
 
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Compiled Minified Tailwind CSS Bundle (Zero Runtime JS Overhead) -->
+    <link rel="stylesheet" href="<?= e(versioned_asset_url('assets/css/styles.min.css')) ?>">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: {
-                            DEFAULT: '#2B8A4E', // Official logo swan green
-                            light: '#3A9F60',
-                            dark: '#18522E',
-                        },
-                        mint: {
-                            DEFAULT: '#EAF5EE',
-                            soft: '#F5FAF7',
-                            deep: '#C3E4CE',
-                        },
-                        terracotta: {
-                            DEFAULT: '#C85232', // Official logo center mortar
-                            light: '#F49D80',   // High-contrast tint for dark surfaces
-                            dark: '#A33E22',
-                            soft: '#FDF1ED',
-                        },
-                        brandBlue: {
-                            DEFAULT: '#267BC0', // Official logo arched text & arcs
-                            light: '#74BDF7',   // High-contrast tint for dark surfaces
-                            dark: '#1B5A8E',
-                            soft: '#EDF6FC',
-                        },
-                        roseRing: {
-                            DEFAULT: '#B9434E', // Official logo outer ring
-                            soft: '#FBEFF1',
-                        },
-                        amberGold: '#F49D80',
-                        crimsonAlert: '#B9434E',
-                        charcoal: '#1B2420',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Non-Blocking Fonts & Icons -->
+    <link rel="preload" as="style" href="<?= e($fontHref) ?>" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="<?= e($fontHref) ?>"></noscript>
 
-    <style>
-        body.lang-bn { font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif; }
-        body.lang-bn h1, body.lang-bn h2, body.lang-bn h3, body.lang-bn h4, body.lang-bn .font-heading { font-family: 'Hind Siliguri', sans-serif; }
-        body.lang-en { font-family: 'Inter', sans-serif; }
-        body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en h4, body.lang-en .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
-        .doctor-portrait {
-            filter: brightness(1.02) contrast(1.04) saturate(1.03);
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .doctor-portrait:hover { transform: scale(1.025); }
-
-        .nav-link { position: relative; transition: color 0.2s ease; }
-        .nav-link.active { color: #2B8A4E; font-weight: 700; }
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -7px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2B8A4E, #267BC0, #C85232);
-            border-radius: 999px;
-        }
-
-        .hero-pattern {
-            background-color: #F5FAF7;
-            background-image:
-                radial-gradient(rgba(43, 138, 78, 0.12) 1px, transparent 1px),
-                radial-gradient(rgba(38, 123, 192, 0.08) 1px, transparent 1px);
-            background-size: 26px 26px;
-            background-position: 0 0, 13px 13px;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-        }
-
-        @media print {
-            .no-print { display: none !important; }
-            body { background: #fff !important; padding: 0 !important; }
-            .print-only-card { box-shadow: none !important; border: 2px solid #2B8A4E !important; }
-        }
-    </style>
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $schemaGraph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 </head>
 <body class="lang-<?= e(APP_LANG) ?> bg-white text-charcoal antialiased pb-20 md:pb-0 flex flex-col min-h-screen"
       data-static-mode="<?= $isStatic ? '1' : '0' ?>"
@@ -165,6 +189,7 @@ $pageDesc = t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustCh
                 <!-- Brand Logo -->
                 <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 group text-left">
                     <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
+                         width="48" height="48" decoding="async"
                          class="w-12 h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white ring-1 ring-roseRing/20">
                     <div class="leading-tight">
                         <span class="block font-heading font-bold text-lg sm:text-xl text-brandBlue-dark"><?= e(t('brandName')) ?></span>

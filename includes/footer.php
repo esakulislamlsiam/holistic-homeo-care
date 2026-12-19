@@ -11,6 +11,7 @@ $isStatic = STATIC_EXPORT;
                 <div class="space-y-3">
                     <div class="flex items-center gap-3">
                         <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
+                             width="48" height="48" loading="lazy" decoding="async"
                              class="w-12 h-12 rounded-full object-contain bg-white p-0.5 shadow-sm shrink-0">
                         <div>
                             <h3 class="font-heading font-bold text-lg text-white"><?= e(t('brandName')) ?></h3>
@@ -97,6 +98,6 @@ $isStatic = STATIC_EXPORT;
         </div>
     </div>
 
-    <script src="<?= e(asset_url('assets/js/app.js')) ?>"></script>
+    <script src="<?= e(versioned_asset_url('assets/js/app.js')) ?>" defer></script>
 </body>
 </html>

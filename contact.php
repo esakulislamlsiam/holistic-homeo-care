@@ -8,6 +8,9 @@ require_once __DIR__ . '/includes/storage.php';
 
 $activePage = 'contact';
 $pageTitle  = t('navContact') . ' | ' . t('brandName');
+$pageDescription = is_bn()
+    ? 'হলিস্টিক হোমিও কেয়ার চেম্বারের ঠিকানা — গয়েশপুর বাজার, পাবনা। মোবাইল: ০১৭২৩-৯১৫৩৭৭, ০১৭৪৫-২৬৬৬১৪। সরাসরি মেসেজ ও গুগল ম্যাপ লোকেশন।'
+    : 'Contact Holistic Homeo Care at Gayeshpur Bazar, Pabna. Call 01723-915377 or message online for chamber directions and homeopathic consultation.';
 
 $sentSuccess = false;
 $errorMsg    = '';

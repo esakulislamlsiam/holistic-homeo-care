@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Structured Clinical Services, Symptom Conditions, Time Slots & FAQs
  */
 
-function get_services_catalog(): array
+function get_default_services_catalog(): array
 {
     return [
         [
@@ -63,6 +63,15 @@ function get_services_catalog(): array
     ];
 }
 
+function get_services_catalog(): array
+{
+    $defaults = get_default_services_catalog();
+    if (function_exists('get_services_store')) {
+        return get_services_store($defaults);
+    }
+    return $defaults;
+}
+
 function get_time_slots(): array
 {
     return [
@@ -93,11 +102,13 @@ function get_time_slots(): array
     ];
 }
 
-function get_case_media(): array
+function get_default_case_media(): array
 {
     return [
         'videos' => [
             [
+                'id'       => 'vid_1',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 5.57.45 PM.mp4',
                 'poster'   => 'assets/images/posters/v1.jpg',
                 'title_bn' => 'কেস ভিডিও #১ — ত্বক ও মুখমণ্ডলের সমস্যা',
@@ -106,6 +117,8 @@ function get_case_media(): array
                 'tag_en'   => 'Dermatology',
             ],
             [
+                'id'       => 'vid_2',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 5.58.35 PM.mp4',
                 'poster'   => 'assets/images/posters/v2.jpg',
                 'title_bn' => 'কেস ভিডিও #২ — হাতের দীর্ঘমেয়াদি একজিমা ও আরোগ্য',
@@ -114,6 +127,8 @@ function get_case_media(): array
                 'tag_en'   => 'Eczema',
             ],
             [
+                'id'       => 'vid_3',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.24 PM.mp4',
                 'poster'   => 'assets/images/posters/v3.jpg',
                 'title_bn' => 'কেস ভিডিও #৩ — পায়ের পুরাতন ক্ষত ও চর্মরোগ',
@@ -122,6 +137,8 @@ function get_case_media(): array
                 'tag_en'   => 'Skin & Ulcer',
             ],
             [
+                'id'       => 'vid_4',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.25 PM (1).mp4',
                 'poster'   => 'assets/images/posters/v4.jpg',
                 'title_bn' => 'কেস ভিডিও #৪ — শিশুর ত্বক ও অ্যালার্জি চিকিৎসা',
@@ -130,6 +147,8 @@ function get_case_media(): array
                 'tag_en'   => 'Pediatrics',
             ],
             [
+                'id'       => 'vid_5',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.25 PM.mp4',
                 'poster'   => 'assets/images/posters/v5.jpg',
                 'title_bn' => 'কেস ভিডিও #৫ — নবজাতক ও শিশুর যত্ন',
@@ -138,6 +157,8 @@ function get_case_media(): array
                 'tag_en'   => 'Pediatrics',
             ],
             [
+                'id'       => 'vid_6',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.26 PM.mp4',
                 'poster'   => 'assets/images/posters/v6.jpg',
                 'title_bn' => 'কেস ভিডিও #৬ — রোগীর সরাসরি অভিজ্ঞতা',
@@ -146,6 +167,8 @@ function get_case_media(): array
                 'tag_en'   => 'Testimonial',
             ],
             [
+                'id'       => 'vid_7',
+                'visible'  => true,
                 'file'     => 'media/WhatsApp Video 2026-12-19 at 6.19.30 PM.mp4',
                 'poster'   => 'assets/images/posters/v7.jpg',
                 'title_bn' => 'কেস ভিডিও #৭ — রোগীর সরাসরি অভিজ্ঞতা',
@@ -155,22 +178,35 @@ function get_case_media(): array
             ],
         ],
         'photos' => [
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.35 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (পূর্ববর্তী অবস্থা)', 'title_en' => 'Facial Skin Case (Initial)'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.45 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (উন্নতি ও ফলো-আপ)', 'title_en' => 'Facial Skin Case (Progress)'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.35 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে পুরাতন একজিমা (শুরুর অবস্থা)', 'title_en' => 'Chronic Palmar Eczema (Before)'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.46 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে একজিমা (চিকিৎসা-পরবর্তী উন্নতি)', 'title_en' => 'Chronic Palmar Eczema (After Care)'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.37 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির দীর্ঘমেয়াদি ক্ষত / আলসার (পূর্ববর্তী)', 'title_en' => 'Ankle Non-Healing Ulcer (Before)'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM (1).jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির ক্ষত শুকিয়ে আসা (চিকিৎসা-পরবর্তী)', 'title_en' => 'Ankle Ulcer Healing Progress'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে দীর্ঘমেয়াদি চর্মরোগ / দাদ', 'title_en' => 'Chronic Leg Skin Disorder'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.03.24 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের চর্মরোগ ও ক্ষত চিকিৎসা', 'title_en' => 'Lower Limb Skin & Ulcer Case'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.04.04 PM.jpeg', 'cat' => 'pediatric', 'title_bn' => 'শিশুর শরীরে ত্বকের র‍্যাশ ও অ্যালার্জি', 'title_en' => 'Infant Skin Rash & Allergy'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.45 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'আঙুলের চর্মরোগ ও ডার্মাটাইটিস', 'title_en' => 'Finger Dermatitis Case'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.46 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের আঙুলের ক্ষত ও ইনফেকশন', 'title_en' => 'Toe Ulcer & Infection Case'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.47 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের নখ ও ত্বকের ফাঙ্গাল সমস্যা', 'title_en' => 'Nail & Foot Fungal Care'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.31 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের তলায় কড়া (কর্ন) চিকিৎসা', 'title_en' => 'Plantar Corn Treatment'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM (1).jpeg', 'cat' => 'skin', 'title_bn' => 'হাতের ত্বকের ক্ষত ও দাগ চিকিৎসা', 'title_en' => 'Arm Skin Lesion Case'],
-            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে ত্বকের একজিমা ও প্রদাহ', 'title_en' => 'Leg Eczema & Inflammation'],
+            ['id' => 'ph_1', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.57.35 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (পূর্ববর্তী অবস্থা)', 'title_en' => 'Facial Skin Case (Initial)'],
+            ['id' => 'ph_2', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.57.45 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (উন্নতি ও ফলো-আপ)', 'title_en' => 'Facial Skin Case (Progress)'],
+            ['id' => 'ph_3', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.58.35 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে পুরাতন একজিমা (শুরুর অবস্থা)', 'title_en' => 'Chronic Palmar Eczema (Before)'],
+            ['id' => 'ph_4', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.57.46 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে একজিমা (চিকিৎসা-পরবর্তী উন্নতি)', 'title_en' => 'Chronic Palmar Eczema (After Care)'],
+            ['id' => 'ph_5', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.58.37 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির দীর্ঘমেয়াদি ক্ষত / আলসার (পূর্ববর্তী)', 'title_en' => 'Ankle Non-Healing Ulcer (Before)'],
+            ['id' => 'ph_6', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM (1).jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির ক্ষত শুকিয়ে আসা (চিকিৎসা-পরবর্তী)', 'title_en' => 'Ankle Ulcer Healing Progress'],
+            ['id' => 'ph_7', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে দীর্ঘমেয়াদি চর্মরোগ / দাদ', 'title_en' => 'Chronic Leg Skin Disorder'],
+            ['id' => 'ph_8', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.03.24 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের চর্মরোগ ও ক্ষত চিকিৎসা', 'title_en' => 'Lower Limb Skin & Ulcer Case'],
+            ['id' => 'ph_9', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.04.04 PM.jpeg', 'cat' => 'pediatric', 'title_bn' => 'শিশুর শরীরে ত্বকের র‍্যাশ ও অ্যালার্জি', 'title_en' => 'Infant Skin Rash & Allergy'],
+            ['id' => 'ph_10', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.18.45 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'আঙুলের চর্মরোগ ও ডার্মাটাইটিস', 'title_en' => 'Finger Dermatitis Case'],
+            ['id' => 'ph_11', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.18.46 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের আঙুলের ক্ষত ও ইনফেকশন', 'title_en' => 'Toe Ulcer & Infection Case'],
+            ['id' => 'ph_12', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.18.47 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের নখ ও ত্বকের ফাঙ্গাল সমস্যা', 'title_en' => 'Nail & Foot Fungal Care'],
+            ['id' => 'ph_13', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.19.31 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের তলায় কড়া (কর্ন) চিকিৎসা', 'title_en' => 'Plantar Corn Treatment'],
+            ['id' => 'ph_14', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM (1).jpeg', 'cat' => 'skin', 'title_bn' => 'হাতের ত্বকের ক্ষত ও দাগ চিকিৎসা', 'title_en' => 'Arm Skin Lesion Case'],
+            ['id' => 'ph_15', 'visible' => true, 'file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে ত্বকের একজিমা ও প্রদাহ', 'title_en' => 'Leg Eczema & Inflammation'],
         ],
+    ];
+}
+
+function get_case_media(bool $onlyVisible = true): array
+{
+    $defaults = get_default_case_media();
+    $all = function_exists('get_media_store') ? get_media_store($defaults) : $defaults;
+    if (!$onlyVisible) {
+        return $all;
+    }
+    return [
+        'videos' => array_values(array_filter($all['videos'] ?? [], fn($v) => ($v['visible'] ?? true) !== false)),
+        'photos' => array_values(array_filter($all['photos'] ?? [], fn($p) => ($p['visible'] ?? true) !== false)),
     ];
 }
 

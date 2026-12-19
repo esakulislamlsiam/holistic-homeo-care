@@ -10,6 +10,7 @@ $selectedDate   = $selectedDate ?? ($_POST['date'] ?? date('Y-m-d'));
 $bookedCounts   = $bookedCounts ?? count_booked_slots($selectedDate);
 $timeSlots      = get_time_slots();
 $services       = get_services_catalog();
+$fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
 ?>
 <div class="bg-white rounded-3xl shadow-xl border border-mint overflow-hidden">
     <div class="bg-gradient-to-r from-forest-dark via-forest to-forest-light text-white p-6 sm:p-8 text-center">
@@ -33,31 +34,31 @@ $services       = get_services_catalog();
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <label class="cursor-pointer">
-                        <input type="radio" name="visit_type" value="new" class="peer sr-only" checked data-fee="<?= CLINIC_CONFIG['fees']['new'] ?>">
+                        <input type="radio" name="visit_type" value="new" class="peer sr-only" checked data-fee="<?= (int) $fees['new'] ?>">
                         <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-mint-soft transition-all">
                             <div class="flex items-center justify-between">
                                 <span class="font-heading font-bold text-sm text-charcoal"><?= is_bn() ? 'নতুন রোগী' : 'New Patient' ?></span>
-                                <span class="text-xs font-bold bg-forest text-white px-2 py-0.5 rounded-full"><?= is_bn() ? '৫০০৳' : '500 BDT' ?></span>
+                                <span class="text-xs font-bold bg-forest text-white px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['new'])) ?>৳</span>
                             </div>
                             <p class="text-xs text-gray-500 mt-1"><?= is_bn() ? 'চেম্বারে সরাসরি সাক্ষাৎ' : 'In-chamber visit' ?></p>
                         </div>
                     </label>
                     <label class="cursor-pointer">
-                        <input type="radio" name="visit_type" value="followup" class="peer sr-only" data-fee="<?= CLINIC_CONFIG['fees']['followup'] ?>">
+                        <input type="radio" name="visit_type" value="followup" class="peer sr-only" data-fee="<?= (int) $fees['followup'] ?>">
                         <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-mint-soft transition-all">
                             <div class="flex items-center justify-between">
                                 <span class="font-heading font-bold text-sm text-charcoal"><?= is_bn() ? 'পুরাতন / ফলো-আপ' : 'Follow-up' ?></span>
-                                <span class="text-xs font-bold bg-emerald-700 text-white px-2 py-0.5 rounded-full"><?= is_bn() ? '৩০০৳' : '300 BDT' ?></span>
+                                <span class="text-xs font-bold bg-emerald-700 text-white px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['followup'])) ?>৳</span>
                             </div>
                             <p class="text-xs text-gray-500 mt-1"><?= is_bn() ? 'পূর্ববর্তী রোগীদের জন্য' : 'Returning patients' ?></p>
                         </div>
                     </label>
                     <label class="cursor-pointer">
-                        <input type="radio" name="visit_type" value="online" class="peer sr-only" data-fee="<?= CLINIC_CONFIG['fees']['online'] ?>">
+                        <input type="radio" name="visit_type" value="online" class="peer sr-only" data-fee="<?= (int) $fees['online'] ?>">
                         <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-mint-soft transition-all">
                             <div class="flex items-center justify-between">
                                 <span class="font-heading font-bold text-sm text-charcoal"><?= is_bn() ? 'অনলাইন ভিডিও' : 'Online Video' ?></span>
-                                <span class="text-xs font-bold bg-amberGold text-charcoal px-2 py-0.5 rounded-full"><?= is_bn() ? '৫০০৳' : '500 BDT' ?></span>
+                                <span class="text-xs font-bold bg-amberGold text-charcoal px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['online'])) ?>৳</span>
                             </div>
                             <p class="text-xs text-gray-500 mt-1"><?= is_bn() ? 'WhatsApp ভিডিও কল' : 'WhatsApp video call' ?></p>
                         </div>

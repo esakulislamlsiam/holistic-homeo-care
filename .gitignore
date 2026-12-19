@@ -1,6 +1,7 @@
 /dist/
 /storage/*.json
 /storage/.htaccess
+/uploads/
 *.log
 .DS_Store
 Thumbs.db

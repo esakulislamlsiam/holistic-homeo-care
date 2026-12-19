@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
                                 <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-heading font-bold border <?= e($stMeta['cls']) ?>">
                                     <?= e(is_bn() ? $stMeta['bn'] : $stMeta['en']) ?>
                                 </span>
-                                <a href="https://wa.me/<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>?text=<?= rawurlencode('Serial Query: ' . $row['serial_code']) ?>"
+                                <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>?text=<?= rawurlencode('Serial Query: ' . $row['serial_code']) ?>"
                                    target="_blank" rel="noopener noreferrer"
                                    class="text-xs text-forest font-semibold hover:underline">
                                     <i class="fa-brands fa-whatsapp mr-1"></i><?= is_bn() ? 'WhatsApp সহায়তা' : 'WhatsApp Support' ?>

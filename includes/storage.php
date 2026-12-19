@@ -290,3 +290,62 @@ function toggle_review_approval(string $id, bool $approved): bool
     }
     return false;
 }
+
+function delete_appointment(string $id): bool
+{
+    $appointments = get_appointments();
+    $filtered = array_values(array_filter($appointments, fn($a) => ($a['id'] ?? '') !== $id));
+    if (count($filtered) === count($appointments)) {
+        return false;
+    }
+    return write_json_store('appointments.json', $filtered);
+}
+
+function update_appointment_note(string $id, string $note): bool
+{
+    $appointments = get_appointments();
+    foreach ($appointments as &$appt) {
+        if (($appt['id'] ?? '') === $id) {
+            $appt['doctor_note'] = trim($note);
+            $appt['updated_at'] = date('Y-m-d H:i:s');
+            return write_json_store('appointments.json', $appointments);
+        }
+    }
+    return false;
+}
+
+function get_site_overrides(): array
+{
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    $data = read_json_store('site_overrides.json', ['config' => [], 'i18n' => ['bn' => [], 'en' => []]]);
+    $cache = is_array($data) ? $data : ['config' => [], 'i18n' => ['bn' => [], 'en' => []]];
+    return $cache;
+}
+
+function save_site_overrides(array $data): bool
+{
+    return write_json_store('site_overrides.json', $data);
+}
+
+function get_services_store(array $defaults): array
+{
+    return read_json_store('services.json', $defaults);
+}
+
+function save_services_store(array $services): bool
+{
+    return write_json_store('services.json', $services);
+}
+
+function get_media_store(array $defaults): array
+{
+    return read_json_store('media.json', $defaults);
+}
+
+function save_media_store(array $media): bool
+{
+    return write_json_store('media.json', $media);
+}

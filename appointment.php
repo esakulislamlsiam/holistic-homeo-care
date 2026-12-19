@@ -73,16 +73,17 @@ require __DIR__ . '/includes/header.php';
                 <p class="text-sm text-gray-800 mt-1"><strong><?= e(t('hoursSunTueThuLabel')) ?>:</strong> <?= e(t('hoursSunTueThuVal')) ?></p>
                 <p class="text-sm text-gray-700 mt-1"><strong><?= e(t('hoursFriLabel')) ?>:</strong> <?= e(t('hoursFriVal')) ?></p>
             </div>
+            <?php $fees = clinic_cfg('fees', CLINIC_CONFIG['fees']); ?>
             <div class="bg-white rounded-2xl p-6 border border-mint shadow-sm">
                 <h3 class="font-heading font-bold text-lg text-forest mb-2 flex items-center gap-2">
                     <i class="fa-solid fa-money-bill-wave text-amberGold"></i>
                     <span><?= e(t('feesTitle')) ?></span>
                 </h3>
                 <p class="text-sm text-gray-800">
-                    <strong><?= e(t('feeNewLabel')) ?>:</strong> <?= e(t('feeNewVal')) ?> |
-                    <strong><?= e(t('feeFollowLabel')) ?>:</strong> <?= e(t('feeFollowVal')) ?>
+                    <strong><?= e(t('feeNewLabel')) ?>:</strong> <?= e(bn_digits($fees['new'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?> |
+                    <strong><?= e(t('feeFollowLabel')) ?>:</strong> <?= e(bn_digits($fees['followup'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?>
                 </p>
-                <p class="text-sm text-gray-700 mt-1"><strong><?= e(t('feeOnlineLabel')) ?>:</strong> <?= e(t('feeOnlineVal')) ?></p>
+                <p class="text-sm text-gray-700 mt-1"><strong><?= e(t('feeOnlineLabel')) ?>:</strong> <?= e(bn_digits($fees['online'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?></p>
             </div>
         </div>
 
@@ -103,7 +104,7 @@ require __DIR__ . '/includes/header.php';
             $waMessage = is_bn()
                 ? "আসসালামু আলাইকুম, আমি অনলাইনে সিরিয়াল বুক করেছি।\nসিরিয়াল কোড: {$bookedRecord['serial_code']}\nটোকেন নং: #{$bookedRecord['token_number']}\nরোগীর নাম: {$bookedRecord['name']}\nমোবাইল: {$bookedRecord['phone']}\nতারিখ: {$bookedRecord['date']} ({$slotLabel})\nধরন: {$visitLabel}\nসমস্যা: {$bookedRecord['problem']}"
                 : "Assalamu Alaikum, I booked an appointment online.\nSerial Code: {$bookedRecord['serial_code']}\nToken: #{$bookedRecord['token_number']}\nPatient: {$bookedRecord['name']}\nPhone: {$bookedRecord['phone']}\nDate: {$bookedRecord['date']} ({$slotLabel})\nType: {$visitLabel}\nProblem: {$bookedRecord['problem']}";
-            $waUrl = 'https://wa.me/' . CLINIC_CONFIG['whatsapp_intl'] . '?text=' . rawurlencode($waMessage);
+            $waUrl = 'https://wa.me/' . clinic_cfg('whatsapp_intl') . '?text=' . rawurlencode($waMessage);
         ?>
             <!-- Instant Printable Digital Serial Receipt -->
             <div class="bg-white rounded-3xl shadow-xl border-2 border-forest/30 p-6 sm:p-10 print-only-card">

@@ -100,7 +100,7 @@ $isStatic = STATIC_EXPORT;
 <body class="lang-<?= e(APP_LANG) ?> bg-white text-charcoal antialiased pb-20 md:pb-0 flex flex-col min-h-screen"
       data-static-mode="<?= $isStatic ? '1' : '0' ?>"
       data-lang="<?= e(APP_LANG) ?>"
-      data-wa-number="<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>">
+      data-wa-number="<?= e(clinic_cfg('whatsapp_intl')) ?>">
 
     <!-- ==================== TOP LIVE STATUS & QUICK CONTACT BAR ==================== -->
     <div class="bg-forest-dark text-white text-xs py-2 border-b border-white/10 no-print">
@@ -112,9 +112,9 @@ $isStatic = STATIC_EXPORT;
                 </span>
             </div>
             <div class="hidden sm:flex items-center gap-4 text-mint/90">
-                <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="hover:text-amberGold transition-colors flex items-center gap-1.5 font-medium">
+                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:text-amberGold transition-colors flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-phone text-amberGold"></i>
-                    <span><?= e(is_bn() ? CLINIC_CONFIG['phone_primary_bn'] : CLINIC_CONFIG['phone_primary_fmt']) ?></span>
+                    <span><?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?></span>
                 </a>
                 <span class="text-white/30">|</span>
                 <span class="flex items-center gap-1.5">

@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('heroCtaPrimary')) ?></span>
                     </a>
-                    <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-red-50 text-crimsonAlert border-2 border-crimsonAlert font-heading font-semibold text-base px-6 py-3 rounded-full shadow-sm transition-all">
+                    <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-red-50 text-crimsonAlert border-2 border-crimsonAlert font-heading font-semibold text-base px-6 py-3 rounded-full shadow-sm transition-all">
                         <i class="fa-solid fa-phone-volume"></i>
                         <span><?= e(t('heroCtaCall')) ?></span>
                     </a>
@@ -189,18 +189,19 @@ require __DIR__ . '/includes/header.php';
                 <i class="fa-solid fa-hand-holding-medical text-amberGold"></i>
                 <span><?= e(t('feesTitle')) ?></span>
             </h3>
+            <?php $fees = clinic_cfg('fees', CLINIC_CONFIG['fees']); ?>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                 <div class="bg-white text-charcoal rounded-xl p-3.5 shadow-sm">
                     <span class="block text-xs text-gray-500 font-medium"><?= e(t('feeNewLabel')) ?></span>
-                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(t('feeNewVal')) ?></span>
+                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(bn_digits($fees['new'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?></span>
                 </div>
                 <div class="bg-white text-charcoal rounded-xl p-3.5 shadow-sm">
                     <span class="block text-xs text-gray-500 font-medium"><?= e(t('feeFollowLabel')) ?></span>
-                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(t('feeFollowVal')) ?></span>
+                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(bn_digits($fees['followup'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?></span>
                 </div>
                 <div class="bg-white text-charcoal rounded-xl p-3.5 shadow-sm">
                     <span class="block text-xs text-gray-500 font-medium"><?= e(t('feeOnlineLabel')) ?></span>
-                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(t('feeOnlineVal')) ?></span>
+                    <span class="block font-heading font-bold text-xl text-forest mt-1"><?= e(bn_digits($fees['online'])) ?> <?= is_bn() ? 'টাকা' : 'BDT' ?></span>
                 </div>
             </div>
         </div>
@@ -506,16 +507,16 @@ require __DIR__ . '/includes/header.php';
                 <?= e(t('contactTag')) ?>
             </span>
             <h2 class="text-3xl font-heading font-bold text-forest"><?= e(t('brandName')) ?></h2>
-            <p class="text-gray-700"><?= e(is_bn() ? CLINIC_CONFIG['address_bn'] : CLINIC_CONFIG['address_en']) ?></p>
+            <p class="text-gray-700"><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></p>
             <div class="space-y-1 font-heading font-bold text-lg">
-                <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="block text-crimsonAlert hover:underline">
-                    <?= e(is_bn() ? CLINIC_CONFIG['phone_primary_bn'] : CLINIC_CONFIG['phone_primary_fmt']) ?>
+                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="block text-crimsonAlert hover:underline">
+                    <?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?>
                 </a>
-                <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="block text-forest hover:underline">
-                    <?= e(is_bn() ? CLINIC_CONFIG['phone_sec_bn'] : CLINIC_CONFIG['phone_sec_fmt']) ?>
+                <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="block text-forest hover:underline">
+                    <?= e(is_bn() ? clinic_cfg('phone_sec_bn') : clinic_cfg('phone_sec_fmt')) ?>
                 </a>
             </div>
-            <p class="text-sm text-gray-600"><?= e(CLINIC_CONFIG['email']) ?> | <?= e(CLINIC_CONFIG['website']) ?></p>
+            <p class="text-sm text-gray-600"><?= e(clinic_cfg('email')) ?> | <?= e(clinic_cfg('website')) ?></p>
             <a href="<?= e(page_url('contact')) ?>" class="inline-flex items-center gap-2 bg-forest text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full">
                 <span><?= is_bn() ? 'মেসেজ পাঠান ও ম্যাপ দেখুন' : 'Send Message & Directions' ?></span>
                 <i class="fa-solid fa-arrow-right"></i>

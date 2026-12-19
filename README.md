@@ -13,7 +13,12 @@ Official Raw PHP web application for **ডাঃ মোঃ শামীম খ�
 - **Live Serial Status Tracker (`track.php`)**: Check appointment status by Serial Code or Mobile Number.
 - **Interactive Symptom & Treatment Directory (`services.php`)**: Live search & category filtering.
 - **Contact & Patient Reviews (`contact.php`, `index.php`)**: Thread-safe JSON flat-file persistence (`storage/*.json`).
-- **Doctor Chamber Dashboard (`admin.php`)**: Session-protected admin panel to confirm/complete/cancel appointments, view patient messages, and moderate reviews.
+- **Doctor CMS & Chamber Dashboard (`admin.php`)**:
+  - **Appointments**: Search, filter by status/date, walk-in serial creation, Confirm/Complete/Cancel/Delete, doctor notes, WhatsApp notify, CSV export.
+  - **Texts, Hours & Fees**: Edit bilingual site texts, motto, chamber visiting hours, consultation fees, phone numbers, email, and address live.
+  - **Photo & Services**: Upload/replace doctor portrait photo and edit all treatment services.
+  - **Media Gallery (`gallery.php`)**: Upload new clinical photos/videos, edit captions/categories, show/hide or delete items.
+  - **Inbox & Security**: Read patient messages, moderate reviews, and change dashboard password (Default password in `config/config.php`: `shamim@26915`).
 
 ## Run Locally with PHP
 ```bash

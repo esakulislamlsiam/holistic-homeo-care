@@ -149,6 +149,10 @@ function verify_csrf(?string $token): bool
 
 function get_doctor_portrait(): string
 {
+    $override = clinic_cfg('portrait_path');
+    if (is_string($override) && $override !== '' && file_exists(BASE_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $override))) {
+        return $override;
+    }
     $candidates = [
         'assets/images/dr-shamim-khan.jpg',
         'assets/images/dr-shamim-khan.png',
@@ -160,7 +164,26 @@ function get_doctor_portrait(): string
             return $rel;
         }
     }
-    return 'assets/images/dr-shamim-khan.png';
+    return 'assets/images/dr-shamim-khan.jpg';
+}
+
+function clinic_cfg(string $key, mixed $default = null): mixed
+{
+    $overrides = function_exists('get_site_overrides') ? get_site_overrides() : [];
+    $cfgOverrides = $overrides['config'] ?? [];
+    if (array_key_exists($key, $cfgOverrides) && $cfgOverrides[$key] !== '' && $cfgOverrides[$key] !== null) {
+        return $cfgOverrides[$key];
+    }
+    return CLINIC_CONFIG[$key] ?? $default;
+}
+
+function verify_admin_password(string $input): bool
+{
+    $hash = clinic_cfg('admin_password_hash');
+    if (is_string($hash) && $hash !== '') {
+        return password_verify($input, $hash);
+    }
+    return hash_equals((string) CLINIC_CONFIG['admin_password'], $input);
 }
 
 function normalize_bd_phone(string $phone): string
@@ -180,10 +203,11 @@ function is_valid_bd_phone(string $phone): bool
 
 function format_fee(string $visitCategory): int
 {
-    return match ($visitCategory) {
-        'followup' => CLINIC_CONFIG['fees']['followup'],
-        'online'   => CLINIC_CONFIG['fees']['online'],
-        default    => CLINIC_CONFIG['fees']['new'],
+    $fees = clinic_cfg('fees', CLINIC_CONFIG['fees']);
+    return (int) match ($visitCategory) {
+        'followup' => ($fees['followup'] ?? CLINIC_CONFIG['fees']['followup']),
+        'online'   => ($fees['online'] ?? CLINIC_CONFIG['fees']['online']),
+        default    => ($fees['new'] ?? CLINIC_CONFIG['fees']['new']),
     };
 }
 
@@ -222,3 +246,5 @@ function status_meta(string $status): array
         ],
     };
 }
+
+require_once __DIR__ . '/storage.php';

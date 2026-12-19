@@ -63,5 +63,8 @@ copy_dir($rootDir . DIRECTORY_SEPARATOR . 'assets', $outDir . DIRECTORY_SEPARATO
 if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'media')) {
     copy_dir($rootDir . DIRECTORY_SEPARATOR . 'media', $outDir . DIRECTORY_SEPARATOR . 'media');
 }
+if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads')) {
+    copy_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads', $outDir . DIRECTORY_SEPARATOR . 'uploads');
+}
 file_put_contents($outDir . DIRECTORY_SEPARATOR . '.nojekyll', '');
 echo "Static export complete in {$outDir}\n";

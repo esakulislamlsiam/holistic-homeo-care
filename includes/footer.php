@@ -44,21 +44,21 @@ $isStatic = STATIC_EXPORT;
                     </h4>
                     <p class="text-mint/85 flex items-start gap-2">
                         <i class="fa-solid fa-location-dot text-amberGold mt-1"></i>
-                        <span><?= e(is_bn() ? CLINIC_CONFIG['address_bn'] : CLINIC_CONFIG['address_en']) ?></span>
+                        <span><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></span>
                     </p>
                     <p class="text-mint/90 flex items-center gap-2">
                         <i class="fa-solid fa-phone text-amberGold"></i>
-                        <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="hover:underline font-semibold">
-                            <?= e(is_bn() ? CLINIC_CONFIG['phone_primary_bn'] : CLINIC_CONFIG['phone_primary_fmt']) ?>
+                        <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:underline font-semibold">
+                            <?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?>
                         </a>
                         <span class="text-white/40">/</span>
-                        <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="hover:underline">
-                            <?= e(is_bn() ? CLINIC_CONFIG['phone_sec_bn'] : CLINIC_CONFIG['phone_sec_fmt']) ?>
+                        <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="hover:underline">
+                            <?= e(is_bn() ? clinic_cfg('phone_sec_bn') : clinic_cfg('phone_sec_fmt')) ?>
                         </a>
                     </p>
                     <p class="text-mint/80 flex items-center gap-2">
                         <i class="fa-regular fa-envelope text-amberGold"></i>
-                        <span><?= e(CLINIC_CONFIG['email']) ?></span>
+                        <span><?= e(clinic_cfg('email')) ?></span>
                     </p>
                 </div>
             </div>
@@ -80,13 +80,13 @@ $isStatic = STATIC_EXPORT;
     <!-- ==================== MOBILE STICKY BOTTOM ACTION BAR ==================== -->
     <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 py-2 no-print">
         <div class="grid grid-cols-3 gap-2">
-            <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="flex items-center justify-center gap-1.5 bg-crimsonAlert text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
+            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="flex items-center justify-center gap-1.5 bg-crimsonAlert text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-solid fa-phone"></i><span><?= e(t('stickyCall')) ?></span>
             </a>
             <a href="<?= e(page_url('appointment')) ?>" class="flex items-center justify-center gap-1.5 bg-forest text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-regular fa-calendar-check"></i><span><?= e(t('stickySerial')) ?></span>
             </a>
-            <a href="https://wa.me/<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-[#25D366] text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
+            <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-[#25D366] text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-brands fa-whatsapp text-base"></i><span><?= e(t('stickyWa')) ?></span>
             </a>
         </div>

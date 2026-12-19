@@ -157,11 +157,19 @@ function get_translations(): array
     ];
 }
 
-function t(string $key): string
+function t(string $key, ?string $lang = null): string
 {
     static $dict = null;
     if ($dict === null) {
         $dict = get_translations();
     }
-    return $dict[APP_LANG][$key] ?? $dict['bn'][$key] ?? $key;
+    $targetLang = $lang ?? APP_LANG;
+    if (function_exists('get_site_overrides')) {
+        $overrides = get_site_overrides();
+        $custom = $overrides['i18n'][$targetLang][$key] ?? null;
+        if (is_string($custom) && $custom !== '') {
+            return $custom;
+        }
+    }
+    return $dict[$targetLang][$key] ?? $dict['bn'][$key] ?? $key;
 }

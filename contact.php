@@ -54,7 +54,7 @@ require __DIR__ . '/includes/header.php';
                         <div class="w-9 h-9 rounded-xl bg-mint text-forest flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'চেম্বারের ঠিকানা' : 'Chamber Address' ?></strong>
-                            <span class="text-gray-600"><?= e(is_bn() ? CLINIC_CONFIG['address_bn'] : CLINIC_CONFIG['address_en']) ?></span>
+                            <span class="text-gray-600"><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></span>
                         </div>
                     </div>
 
@@ -62,11 +62,11 @@ require __DIR__ . '/includes/header.php';
                         <div class="w-9 h-9 rounded-xl bg-red-50 text-crimsonAlert flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'মোবাইল নম্বর' : 'Phone Numbers' ?></strong>
-                            <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="text-crimsonAlert font-bold block hover:underline">
-                                <?= e(is_bn() ? CLINIC_CONFIG['phone_primary_bn'] . ' (' . CLINIC_CONFIG['phone_primary_fmt'] . ')' : CLINIC_CONFIG['phone_primary_fmt']) ?>
+                            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="text-crimsonAlert font-bold block hover:underline">
+                                <?= e(is_bn() ? clinic_cfg('phone_primary_bn') . ' (' . clinic_cfg('phone_primary_fmt') . ')' : clinic_cfg('phone_primary_fmt')) ?>
                             </a>
-                            <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="text-forest font-bold block hover:underline">
-                                <?= e(is_bn() ? CLINIC_CONFIG['phone_sec_bn'] . ' (' . CLINIC_CONFIG['phone_sec_fmt'] . ')' : CLINIC_CONFIG['phone_sec_fmt']) ?>
+                            <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="text-forest font-bold block hover:underline">
+                                <?= e(is_bn() ? clinic_cfg('phone_sec_bn') . ' (' . clinic_cfg('phone_sec_fmt') . ')' : clinic_cfg('phone_sec_fmt')) ?>
                             </a>
                         </div>
                     </div>
@@ -75,13 +75,13 @@ require __DIR__ . '/includes/header.php';
                         <div class="w-9 h-9 rounded-xl bg-mint text-forest flex items-center justify-center shrink-0"><i class="fa-regular fa-envelope"></i></div>
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'ইমেইল ও ওয়েবসাইট' : 'Email & Website' ?></strong>
-                            <span class="text-gray-600 block"><?= e(CLINIC_CONFIG['email']) ?></span>
-                            <span class="text-gray-600 block"><?= e(CLINIC_CONFIG['website']) ?></span>
+                            <span class="text-gray-600 block"><?= e(clinic_cfg('email')) ?></span>
+                            <span class="text-gray-600 block"><?= e(clinic_cfg('website')) ?></span>
                         </div>
                     </div>
                 </div>
 
-                <a href="https://wa.me/<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>" target="_blank" rel="noopener noreferrer"
                    class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold py-3.5 rounded-xl shadow transition-all">
                     <i class="fa-brands fa-whatsapp text-xl"></i>
                     <span><?= is_bn() ? 'WhatsApp-এ সরাসরি মেসেজ দিন' : 'Message Directly on WhatsApp' ?></span>

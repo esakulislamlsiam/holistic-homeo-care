@@ -503,21 +503,24 @@ require __DIR__ . '/includes/header.php';
 <section class="py-14 bg-mint-soft border-t border-mint">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
-            <span class="inline-block bg-white border border-forest/20 text-forest font-heading font-semibold text-xs px-3.5 py-1 rounded-full">
+            <span class="inline-block bg-white border border-brandBlue/25 text-brandBlue font-heading font-semibold text-xs px-3.5 py-1 rounded-full">
                 <?= e(t('contactTag')) ?>
             </span>
-            <h2 class="text-3xl font-heading font-bold text-forest"><?= e(t('brandName')) ?></h2>
+            <h2 class="text-3xl font-heading font-bold text-brandBlue-dark"><?= e(t('brandName')) ?></h2>
             <p class="text-gray-700"><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></p>
             <div class="space-y-1 font-heading font-bold text-lg">
-                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="block text-crimsonAlert hover:underline">
+                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="block text-roseRing hover:underline">
                     <?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?>
                 </a>
                 <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="block text-forest hover:underline">
                     <?= e(is_bn() ? clinic_cfg('phone_sec_bn') : clinic_cfg('phone_sec_fmt')) ?>
                 </a>
             </div>
-            <p class="text-sm text-gray-600"><?= e(clinic_cfg('email')) ?> | <?= e(clinic_cfg('website')) ?></p>
-            <a href="<?= e(page_url('contact')) ?>" class="inline-flex items-center gap-2 bg-forest text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full">
+            <p class="text-sm text-gray-600">
+                <?= e(clinic_cfg('email')) ?> |
+                <a href="https://<?= e(preg_replace('#^https?://#i', '', clinic_cfg('website'))) ?>" class="text-brandBlue font-semibold hover:underline"><?= e(clinic_cfg('website')) ?></a>
+            </p>
+            <a href="<?= e(page_url('contact')) ?>" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full transition-all">
                 <span><?= is_bn() ? 'মেসেজ পাঠান ও ম্যাপ দেখুন' : 'Send Message & Directions' ?></span>
                 <i class="fa-solid fa-arrow-right"></i>
             </a>

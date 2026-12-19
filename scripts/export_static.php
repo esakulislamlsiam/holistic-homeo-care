@@ -66,5 +66,10 @@ if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'media')) {
 if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads')) {
     copy_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads', $outDir . DIRECTORY_SEPARATOR . 'uploads');
 }
+foreach (['robots.txt', 'sitemap.xml'] as $seoFile) {
+    if (is_file($rootDir . DIRECTORY_SEPARATOR . $seoFile)) {
+        copy($rootDir . DIRECTORY_SEPARATOR . $seoFile, $outDir . DIRECTORY_SEPARATOR . $seoFile);
+    }
+}
 file_put_contents($outDir . DIRECTORY_SEPARATOR . '.nojekyll', '');
 echo "Static export complete in {$outDir}\n";

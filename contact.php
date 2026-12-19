@@ -76,7 +76,9 @@ require __DIR__ . '/includes/header.php';
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'ইমেইল ও ওয়েবসাইট' : 'Email & Website' ?></strong>
                             <span class="text-gray-600 block"><?= e(clinic_cfg('email')) ?></span>
-                            <span class="text-gray-600 block"><?= e(clinic_cfg('website')) ?></span>
+                            <a href="https://<?= e(preg_replace('#^https?://#i', '', clinic_cfg('website'))) ?>" class="text-brandBlue font-semibold block hover:underline">
+                                <?= e(clinic_cfg('website')) ?>
+                            </a>
                         </div>
                     </div>
                 </div>

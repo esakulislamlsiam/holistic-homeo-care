@@ -59,6 +59,12 @@ $isStatic = STATIC_EXPORT;
                         <i class="fa-regular fa-envelope text-brandBlue-light"></i>
                         <span><?= e(clinic_cfg('email')) ?></span>
                     </p>
+                    <p class="text-mint/80 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-brandBlue-light"></i>
+                        <a href="https://<?= e(preg_replace('#^https?://#i', '', clinic_cfg('website'))) ?>" class="hover:text-white hover:underline font-medium">
+                            <?= e(clinic_cfg('website')) ?>
+                        </a>
+                    </p>
                 </div>
             </div>
 

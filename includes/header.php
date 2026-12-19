@@ -11,6 +11,11 @@ $activePage = $activePage ?? 'home';
 $pageTitle = $pageTitle ?? (t('brandName') . ' | ' . t('doctorShortName'));
 $chamberStatus = get_chamber_status();
 $isStatic = STATIC_EXPORT;
+$siteHost = preg_replace('#^https?://#i', '', trim((string) clinic_cfg('website', 'holistichomeobd.com')));
+$siteOrigin = 'https://' . rtrim($siteHost !== '' ? $siteHost : 'holistichomeobd.com', '/');
+$canonicalPath = ($activePage === 'home' ? '/' : '/' . $activePage . ($isStatic ? '.html' : '.php'));
+$canonicalUrl = $siteOrigin . (is_bn() ? '' : '/en') . $canonicalPath;
+$pageDesc = t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustChamberText');
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(APP_LANG) ?>" class="scroll-smooth">
@@ -19,7 +24,14 @@ $isStatic = STATIC_EXPORT;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link rel="icon" type="image/png" href="<?= e(asset_url('assets/images/logo.png')) ?>">
-    <meta name="description" content="<?= e(t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustChamberText')) ?>">
+    <link rel="canonical" href="<?= e($canonicalUrl) ?>">
+    <meta name="description" content="<?= e($pageDesc) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e(t('brandName')) ?>">
+    <meta property="og:title" content="<?= e($pageTitle) ?>">
+    <meta property="og:description" content="<?= e($pageDesc) ?>">
+    <meta property="og:url" content="<?= e($canonicalUrl) ?>">
+    <meta property="og:image" content="<?= e($siteOrigin . '/assets/images/logo.png') ?>">
 
     <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

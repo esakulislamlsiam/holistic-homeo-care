@@ -31,6 +31,7 @@ $isStatic = STATIC_EXPORT;
                         <a href="<?= e(page_url('home')) ?>" class="hover:text-white transition-colors"><?= e(t('navHome')) ?></a>
                         <a href="<?= e(page_url('about')) ?>" class="hover:text-white transition-colors"><?= e(t('navAbout')) ?></a>
                         <a href="<?= e(page_url('services')) ?>" class="hover:text-white transition-colors"><?= e(t('navServices')) ?></a>
+                        <a href="<?= e(page_url('gallery')) ?>" class="hover:text-white transition-colors"><?= e(t('navGallery')) ?></a>
                         <a href="<?= e(page_url('appointment')) ?>" class="hover:text-white transition-colors"><?= e(t('navAppointment')) ?></a>
                         <a href="<?= e(page_url('track')) ?>" class="hover:text-white transition-colors"><?= e(t('navTrack')) ?></a>
                         <a href="<?= e(page_url('contact')) ?>" class="hover:text-white transition-colors"><?= e(t('navContact')) ?></a>

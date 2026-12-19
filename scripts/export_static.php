@@ -16,7 +16,7 @@ if (!is_dir($outDir . DIRECTORY_SEPARATOR . 'en')) {
     mkdir($outDir . DIRECTORY_SEPARATOR . 'en', 0755, true);
 }
 
-$pages = ['index', 'about', 'services', 'appointment', 'track', 'contact'];
+$pages = ['index', 'about', 'services', 'gallery', 'appointment', 'track', 'contact'];
 
 foreach (['bn', 'en'] as $lang) {
     foreach ($pages as $page) {
@@ -60,5 +60,8 @@ function copy_dir(string $src, string $dst): void
 }
 
 copy_dir($rootDir . DIRECTORY_SEPARATOR . 'assets', $outDir . DIRECTORY_SEPARATOR . 'assets');
+if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'media')) {
+    copy_dir($rootDir . DIRECTORY_SEPARATOR . 'media', $outDir . DIRECTORY_SEPARATOR . 'media');
+}
 file_put_contents($outDir . DIRECTORY_SEPARATOR . '.nojekyll', '');
 echo "Static export complete in {$outDir}\n";

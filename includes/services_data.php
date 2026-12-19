@@ -66,29 +66,110 @@ function get_services_catalog(): array
 function get_time_slots(): array
 {
     return [
-        '16:00-17:30' => [
-            'bn'       => 'বিকাল ৪:০০ – ৫:৩০',
-            'en'       => '4:00 PM – 5:30 PM',
-            'capacity' => 8,
-            'mode'     => 'both',
-        ],
-        '17:30-19:00' => [
-            'bn'       => 'বিকাল ৫:৩০ – সন্ধ্যা ৭:০০',
-            'en'       => '5:30 PM – 7:00 PM',
-            'capacity' => 8,
-            'mode'     => 'both',
-        ],
-        '19:00-21:00' => [
-            'bn'       => 'সন্ধ্যা ৭:০০ – রাত ৯:০০',
-            'en'       => '7:00 PM – 9:00 PM',
+        '09:00-13:00' => [
+            'bn'       => 'সকাল ৯:০০ – দুপুর ১:০০ (শনি, সোম, বুধ)',
+            'en'       => '9:00 AM – 1:00 PM (Sat, Mon, Wed)',
             'capacity' => 10,
             'mode'     => 'both',
         ],
+        '15:00-17:30' => [
+            'bn'       => 'বিকাল ৩:০০ – ৫:৩০ (শনি – বৃহস্পতি)',
+            'en'       => '3:00 PM – 5:30 PM (Sat – Thu)',
+            'capacity' => 8,
+            'mode'     => 'both',
+        ],
+        '17:30-20:00' => [
+            'bn'       => 'বিকাল ৫:৩০ – রাত ৮:০০ (শনি – বৃহস্পতি)',
+            'en'       => '5:30 PM – 8:00 PM (Sat – Thu)',
+            'capacity' => 8,
+            'mode'     => 'both',
+        ],
         '10:00-12:00' => [
-            'bn'       => 'সকাল ১০:০০ – দুপুর ১২:০০ (শুধু অনলাইন)',
-            'en'       => '10:00 AM – 12:00 PM (Online Only)',
+            'bn'       => 'অনলাইন ভিডিও পরামর্শ (শুক্র/সকাল)',
+            'en'       => 'Online Video Consult (Fri / Morning)',
             'capacity' => 6,
             'mode'     => 'online',
+        ],
+    ];
+}
+
+function get_case_media(): array
+{
+    return [
+        'videos' => [
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 5.57.45 PM.mp4',
+                'poster'   => 'assets/images/posters/v1.jpg',
+                'title_bn' => 'কেস ভিডিও #১ — ত্বক ও মুখমণ্ডলের সমস্যা',
+                'title_en' => 'Case Video #1 — Facial Skin Follow-up',
+                'tag_bn'   => 'চর্মরোগ',
+                'tag_en'   => 'Dermatology',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 5.58.35 PM.mp4',
+                'poster'   => 'assets/images/posters/v2.jpg',
+                'title_bn' => 'কেস ভিডিও #২ — হাতের দীর্ঘমেয়াদি একজিমা ও আরোগ্য',
+                'title_en' => 'Case Video #2 — Chronic Hand Eczema Recovery',
+                'tag_bn'   => 'একজিমা ও চর্ম',
+                'tag_en'   => 'Eczema',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.24 PM.mp4',
+                'poster'   => 'assets/images/posters/v3.jpg',
+                'title_bn' => 'কেস ভিডিও #৩ — পায়ের পুরাতন ক্ষত ও চর্মরোগ',
+                'title_en' => 'Case Video #3 — Chronic Leg Lesion Care',
+                'tag_bn'   => 'ক্ষত ও চর্ম',
+                'tag_en'   => 'Skin & Ulcer',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.25 PM (1).mp4',
+                'poster'   => 'assets/images/posters/v4.jpg',
+                'title_bn' => 'কেস ভিডিও #৪ — শিশুর ত্বক ও অ্যালার্জি চিকিৎসা',
+                'title_en' => 'Case Video #4 — Infant Skin & Allergy Care',
+                'tag_bn'   => 'শিশু রোগ',
+                'tag_en'   => 'Pediatrics',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.25 PM.mp4',
+                'poster'   => 'assets/images/posters/v5.jpg',
+                'title_bn' => 'কেস ভিডিও #৫ — নবজাতক ও শিশুর যত্ন',
+                'title_en' => 'Case Video #5 — Pediatric Consultation',
+                'tag_bn'   => 'শিশু রোগ',
+                'tag_en'   => 'Pediatrics',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 6.03.26 PM.mp4',
+                'poster'   => 'assets/images/posters/v6.jpg',
+                'title_bn' => 'কেস ভিডিও #৬ — রোগীর সরাসরি অভিজ্ঞতা',
+                'title_en' => 'Case Video #6 — Patient Experience',
+                'tag_bn'   => 'রোগীর মতামত',
+                'tag_en'   => 'Testimonial',
+            ],
+            [
+                'file'     => 'media/WhatsApp Video 2026-12-19 at 6.19.30 PM.mp4',
+                'poster'   => 'assets/images/posters/v7.jpg',
+                'title_bn' => 'কেস ভিডিও #৭ — রোগীর সরাসরি অভিজ্ঞতা',
+                'title_en' => 'Case Video #7 — Patient Experience',
+                'tag_bn'   => 'রোগীর মতামত',
+                'tag_en'   => 'Testimonial',
+            ],
+        ],
+        'photos' => [
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.35 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (পূর্ববর্তী অবস্থা)', 'title_en' => 'Facial Skin Case (Initial)'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.45 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'মুখের ত্বক ও চর্মরোগ (উন্নতি ও ফলো-আপ)', 'title_en' => 'Facial Skin Case (Progress)'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.35 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে পুরাতন একজিমা (শুরুর অবস্থা)', 'title_en' => 'Chronic Palmar Eczema (Before)'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.57.46 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'হাতের তালুতে একজিমা (চিকিৎসা-পরবর্তী উন্নতি)', 'title_en' => 'Chronic Palmar Eczema (After Care)'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.37 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির দীর্ঘমেয়াদি ক্ষত / আলসার (পূর্ববর্তী)', 'title_en' => 'Ankle Non-Healing Ulcer (Before)'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM (1).jpeg', 'cat' => 'ulcer', 'title_bn' => 'গোড়ালির ক্ষত শুকিয়ে আসা (চিকিৎসা-পরবর্তী)', 'title_en' => 'Ankle Ulcer Healing Progress'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 5.58.36 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে দীর্ঘমেয়াদি চর্মরোগ / দাদ', 'title_en' => 'Chronic Leg Skin Disorder'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.03.24 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের চর্মরোগ ও ক্ষত চিকিৎসা', 'title_en' => 'Lower Limb Skin & Ulcer Case'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.04.04 PM.jpeg', 'cat' => 'pediatric', 'title_bn' => 'শিশুর শরীরে ত্বকের র‍্যাশ ও অ্যালার্জি', 'title_en' => 'Infant Skin Rash & Allergy'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.45 PM.jpeg', 'cat' => 'eczema', 'title_bn' => 'আঙুলের চর্মরোগ ও ডার্মাটাইটিস', 'title_en' => 'Finger Dermatitis Case'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.46 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের আঙুলের ক্ষত ও ইনফেকশন', 'title_en' => 'Toe Ulcer & Infection Case'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.18.47 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের নখ ও ত্বকের ফাঙ্গাল সমস্যা', 'title_en' => 'Nail & Foot Fungal Care'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.31 PM.jpeg', 'cat' => 'ulcer', 'title_bn' => 'পায়ের তলায় কড়া (কর্ন) চিকিৎসা', 'title_en' => 'Plantar Corn Treatment'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM (1).jpeg', 'cat' => 'skin', 'title_bn' => 'হাতের ত্বকের ক্ষত ও দাগ চিকিৎসা', 'title_en' => 'Arm Skin Lesion Case'],
+            ['file' => 'media/WhatsApp Image 2026-12-19 at 6.19.32 PM.jpeg', 'cat' => 'skin', 'title_bn' => 'পায়ে ত্বকের একজিমা ও প্রদাহ', 'title_en' => 'Leg Eczema & Inflammation'],
         ],
     ];
 }

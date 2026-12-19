@@ -141,10 +141,11 @@ $isStatic = STATIC_EXPORT;
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 font-heading font-medium text-sm xl:text-[15px] text-gray-700">
+                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 font-heading font-medium text-sm xl:text-[15px] text-gray-700">
                     <a href="<?= e(page_url('home')) ?>" class="nav-link <?= $activePage === 'home' ? 'active' : '' ?> hover:text-forest"><?= e(t('navHome')) ?></a>
                     <a href="<?= e(page_url('about')) ?>" class="nav-link <?= $activePage === 'about' ? 'active' : '' ?> hover:text-forest"><?= e(t('navAbout')) ?></a>
                     <a href="<?= e(page_url('services')) ?>" class="nav-link <?= $activePage === 'services' ? 'active' : '' ?> hover:text-forest"><?= e(t('navServices')) ?></a>
+                    <a href="<?= e(page_url('gallery')) ?>" class="nav-link <?= $activePage === 'gallery' ? 'active' : '' ?> hover:text-forest"><?= e(t('navGallery')) ?></a>
                     <a href="<?= e(page_url('appointment')) ?>" class="nav-link <?= $activePage === 'appointment' ? 'active' : '' ?> hover:text-forest"><?= e(t('navAppointment')) ?></a>
                     <a href="<?= e(page_url('track')) ?>" class="nav-link <?= $activePage === 'track' ? 'active' : '' ?> hover:text-forest"><?= e(t('navTrack')) ?></a>
                     <a href="<?= e(page_url('contact')) ?>" class="nav-link <?= $activePage === 'contact' ? 'active' : '' ?> hover:text-forest"><?= e(t('navContact')) ?></a>
@@ -194,6 +195,9 @@ $isStatic = STATIC_EXPORT;
                 </a>
                 <a href="<?= e(page_url('services')) ?>" class="px-4 py-3 rounded-xl <?= $activePage === 'services' ? 'bg-mint text-forest font-bold' : 'hover:bg-mint text-charcoal' ?> flex items-center gap-3">
                     <i class="fa-solid fa-notes-medical text-forest w-5"></i><span><?= e(t('navServices')) ?></span>
+                </a>
+                <a href="<?= e(page_url('gallery')) ?>" class="px-4 py-3 rounded-xl <?= $activePage === 'gallery' ? 'bg-mint text-forest font-bold' : 'hover:bg-mint text-charcoal' ?> flex items-center gap-3">
+                    <i class="fa-solid fa-photo-film text-forest w-5"></i><span><?= e(t('navGallery')) ?></span>
                 </a>
                 <a href="<?= e(page_url('appointment')) ?>" class="px-4 py-3 rounded-xl <?= $activePage === 'appointment' ? 'bg-mint text-forest font-bold' : 'hover:bg-mint text-charcoal' ?> flex items-center gap-3">
                     <i class="fa-regular fa-calendar-check text-forest w-5"></i><span><?= e(t('navAppointment')) ?></span>

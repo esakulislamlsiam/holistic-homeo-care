@@ -303,4 +303,25 @@
                 </div>`;
         });
     }
+
+    // 8. Gallery Photo Category Filter
+    const galleryBtns = document.querySelectorAll('[data-gallery-cat]');
+    const galleryCards = document.querySelectorAll('[data-gallery-card]');
+    if (galleryBtns.length > 0 && galleryCards.length > 0) {
+        galleryBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const cat = btn.dataset.galleryCat || 'all';
+                galleryBtns.forEach((b) => {
+                    b.classList.remove('bg-forest', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-700');
+                });
+                btn.classList.remove('bg-white', 'text-gray-700');
+                btn.classList.add('bg-forest', 'text-white');
+
+                galleryCards.forEach((card) => {
+                    card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+                });
+            });
+        });
+    }
 })();

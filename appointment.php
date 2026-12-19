@@ -69,7 +69,8 @@ require __DIR__ . '/includes/header.php';
                     <i class="fa-regular fa-clock text-amberGold"></i>
                     <span><?= e(t('hoursTitle')) ?></span>
                 </h3>
-                <p class="text-sm text-gray-800"><strong><?= e(t('hoursChamberLabel')) ?>:</strong> <?= e(t('hoursChamberVal')) ?></p>
+                <p class="text-sm text-gray-800"><strong><?= e(t('hoursSatMonWedLabel')) ?>:</strong> <?= e(t('hoursSatMonWedVal')) ?></p>
+                <p class="text-sm text-gray-800 mt-1"><strong><?= e(t('hoursSunTueThuLabel')) ?>:</strong> <?= e(t('hoursSunTueThuVal')) ?></p>
                 <p class="text-sm text-gray-700 mt-1"><strong><?= e(t('hoursFriLabel')) ?>:</strong> <?= e(t('hoursFriVal')) ?></p>
             </div>
             <div class="bg-white rounded-2xl p-6 border border-mint shadow-sm">

@@ -47,11 +47,18 @@ require __DIR__ . '/includes/header.php';
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-7 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 bg-white border border-forest/20 text-forest font-heading font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
+                <div class="inline-flex items-center gap-2 bg-white border border-forest/20 text-forest font-heading font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-3">
                     <i class="fa-solid fa-certificate text-amberGold"></i>
                     <span><?= e(t('regBadge')) ?></span>
                     <span class="text-gray-300">|</span>
                     <span class="text-emerald-700"><?= e(t('badgeLecturer')) ?></span>
+                </div>
+
+                <div class="mb-4">
+                    <span class="inline-flex items-center gap-2 bg-amber-50 border border-amberGold/50 text-amber-950 font-heading font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl">
+                        <i class="fa-solid fa-heart-pulse text-crimsonAlert"></i>
+                        <span>“<?= e(t('motto')) ?>”</span>
+                    </span>
                 </div>
 
                 <h1 class="text-3xl sm:text-4xl lg:text-[3.1rem] font-heading font-bold text-charcoal leading-[1.2] mb-5">
@@ -159,16 +166,20 @@ require __DIR__ . '/includes/header.php';
             </div>
             <h2 class="font-heading font-bold text-2xl sm:text-3xl"><?= e(t('hoursTitle')) ?></h2>
             <div class="space-y-3 text-mint/95 text-sm sm:text-base">
-                <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
-                    <span><?= e(t('hoursChamberLabel')) ?></span>
-                    <span class="font-heading font-bold text-amberGold"><?= e(t('hoursChamberVal')) ?></span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-white/15 pb-2.5">
+                    <span class="font-semibold"><?= e(t('hoursSatMonWedLabel')) ?></span>
+                    <span class="font-heading font-bold text-amberGold"><?= e(t('hoursSatMonWedVal')) ?></span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-white/15 pb-2.5">
+                    <span class="font-semibold"><?= e(t('hoursSunTueThuLabel')) ?></span>
+                    <span class="font-heading font-bold text-amberGold"><?= e(t('hoursSunTueThuVal')) ?></span>
                 </div>
                 <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
                     <span><?= e(t('hoursFriLabel')) ?></span>
                     <span class="font-heading font-semibold text-white"><?= e(t('hoursFriVal')) ?></span>
                 </div>
                 <div class="flex items-center justify-between text-xs sm:text-sm text-mint/85 pt-1">
-                    <span><i class="fa-solid fa-video text-amberGold mr-1.5"></i><?= is_bn() ? 'ভিডিও কল (ইমো / WhatsApp): প্রতিদিন সকাল ও সন্ধ্যায়' : 'Video Consult (WhatsApp): Morning & Evening Daily' ?></span>
+                    <span><i class="fa-solid fa-video text-amberGold mr-1.5"></i><?= is_bn() ? 'ভিডিও কল (ইমো / WhatsApp): প্রতিদিন অনলাইন পরামর্শ' : 'Video Consult (WhatsApp): Online Consultation Available' ?></span>
                 </div>
             </div>
         </div>
@@ -333,8 +344,64 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<!-- ==================== REAL CLINICAL CASE & VIDEO PREVIEW ==================== -->
+<?php $caseMedia = get_case_media(); ?>
+<section class="py-16 bg-white border-b border-mint">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="inline-block bg-mint text-forest font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3">
+                    <?= e(t('galleryTag')) ?>
+                </span>
+                <h2 class="text-3xl font-heading font-bold text-charcoal"><?= t('galleryHeading') ?></h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl"><?= e(t('gallerySub')) ?></p>
+            </div>
+            <a href="<?= e(page_url('gallery')) ?>" class="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-heading font-semibold text-sm px-6 py-3 rounded-full shadow transition-all shrink-0 self-start md:self-auto">
+                <i class="fa-solid fa-photo-film"></i>
+                <span><?= is_bn() ? 'সকল ১৫টি ছবি ও ৭টি ভিডিও দেখুন' : 'View All 15 Photos & 7 Videos' ?></span>
+            </a>
+        </div>
+
+        <!-- Featured 3 Videos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <?php foreach (array_slice($caseMedia['videos'], 0, 3) as $vid): ?>
+                <div class="bg-mint-soft rounded-3xl p-4 border border-mint shadow-sm flex flex-col justify-between">
+                    <div class="rounded-2xl overflow-hidden bg-black aspect-[9/14] max-h-80 mx-auto w-full">
+                        <video controls preload="none" poster="<?= e(asset_url($vid['poster'])) ?>" class="w-full h-full object-cover">
+                            <source src="<?= e(asset_url($vid['file'])) ?>" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="pt-3 px-1">
+                        <span class="text-[11px] font-heading font-bold bg-white text-forest border border-forest/15 px-2.5 py-0.5 rounded-full">
+                            <?= e(is_bn() ? $vid['tag_bn'] : $vid['tag_en']) ?>
+                        </span>
+                        <h3 class="font-heading font-bold text-sm text-charcoal mt-2">
+                            <?= e(is_bn() ? $vid['title_bn'] : $vid['title_en']) ?>
+                        </h3>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Featured 4 Clinical Case Photos -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <?php foreach (array_slice($caseMedia['photos'], 0, 4) as $ph): ?>
+                <a href="<?= e(page_url('gallery')) ?>" class="group bg-mint-soft rounded-2xl p-2.5 border border-mint hover:shadow-md transition-all">
+                    <div class="rounded-xl overflow-hidden aspect-[4/3] bg-gray-100">
+                        <img src="<?= e(asset_url($ph['file'])) ?>" alt="<?= e(is_bn() ? $ph['title_bn'] : $ph['title_en']) ?>"
+                             loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <p class="font-heading font-semibold text-xs text-charcoal mt-2 px-1 line-clamp-2">
+                        <?= e(is_bn() ? $ph['title_bn'] : $ph['title_en']) ?>
+                    </p>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <!-- ==================== SMART INLINE APPOINTMENT FORM ==================== -->
-<section id="home-booking" class="py-16 bg-white">
+<section id="home-booking" class="py-16 bg-mint-soft">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <?php require __DIR__ . '/includes/booking_widget.php'; ?>
     </div>

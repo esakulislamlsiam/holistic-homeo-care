@@ -42,10 +42,12 @@ function page_url(string $slug, array $params = []): string
 function asset_url(string $relPath): string
 {
     $clean = ltrim($relPath, '/');
+    $segments = array_map('rawurlencode', explode('/', $clean));
+    $encoded = implode('/', $segments);
     if (STATIC_EXPORT && !is_bn()) {
-        return '../' . $clean;
+        return '../' . $encoded;
     }
-    return $clean;
+    return $encoded;
 }
 
 /**
@@ -64,14 +66,22 @@ function lang_switch_url(string $targetLang): string
 
 /**
  * Check live chamber open/closed status in Asia/Dhaka timezone.
- * Sat (6) - Thu (4): 16:00 - 21:00 open. Fri (5): Closed (Online only).
+ * Sat (6), Mon (1), Wed (3): 09:00 - 13:00 & 15:00 - 20:00
+ * Sun (7), Tue (2), Thu (4): 15:00 - 20:00
+ * Fri (5): Closed (Online only)
  */
 function get_chamber_status(): array
 {
     $dayOfWeek = (int) date('N'); // 1=Mon ... 5=Fri, 6=Sat, 7=Sun
     $hour = (int) date('G');
     $isFriday = ($dayOfWeek === 5);
-    $isOpen = !$isFriday
+    $hasMorning = in_array($dayOfWeek, [6, 1, 3], true);
+
+    $isMorningOpen = $hasMorning
+        && $hour >= CLINIC_CONFIG['chamber_morning_start']
+        && $hour < CLINIC_CONFIG['chamber_morning_end'];
+
+    $isAfternoonOpen = !$isFriday
         && $hour >= CLINIC_CONFIG['chamber_open_hour']
         && $hour < CLINIC_CONFIG['chamber_close_hour'];
 
@@ -86,12 +96,23 @@ function get_chamber_status(): array
         ];
     }
 
-    if ($isOpen) {
+    if ($isMorningOpen) {
         return [
             'open'     => true,
             'friday'   => false,
-            'label_bn' => 'চেম্বার এখন খোলা (বিকাল ৪টা – রাত ৯টা)',
-            'label_en' => 'Chamber Open Now (4:00 PM – 9:00 PM)',
+            'label_bn' => 'সকালের চেম্বার এখন খোলা (সকাল ৯.০০ – ১.০০ টা)',
+            'label_en' => 'Morning Chamber Open Now (9:00 AM – 1:00 PM)',
+            'badge_cls'=> 'bg-emerald-100 text-emerald-900 border-emerald-300',
+            'dot_cls'  => 'bg-emerald-500 animate-pulse',
+        ];
+    }
+
+    if ($isAfternoonOpen) {
+        return [
+            'open'     => true,
+            'friday'   => false,
+            'label_bn' => 'বিকালের চেম্বার এখন খোলা (বিকাল ৩.০০ – রাত ৮.০০ টা)',
+            'label_en' => 'Afternoon Chamber Open Now (3:00 PM – 8:00 PM)',
             'badge_cls'=> 'bg-emerald-100 text-emerald-900 border-emerald-300',
             'dot_cls'  => 'bg-emerald-500 animate-pulse',
         ];
@@ -100,8 +121,8 @@ function get_chamber_status(): array
     return [
         'open'     => false,
         'friday'   => false,
-        'label_bn' => 'চেম্বার: শনি–বৃহস্পতি বিকাল ৪টা – রাত ৯টা (অনলাইন সিরিয়াল চলছে)',
-        'label_en' => 'Chamber: Sat–Thu 4:00 PM – 9:00 PM (Online Serial Open)',
+        'label_bn' => 'শনি/সোম/বুধ: ৯–১ ও ৩–৮ | রবি/মঙ্গল/বৃহঃ: ৩–৮ (অনলাইন সিরিয়াল চলছে)',
+        'label_en' => 'Sat/Mon/Wed: 9–1 & 3–8 | Sun/Tue/Thu: 3–8 PM (Online Serial Open)',
         'badge_cls'=> 'bg-white/90 text-forest border-forest/20',
         'dot_cls'  => 'bg-forest',
     ];

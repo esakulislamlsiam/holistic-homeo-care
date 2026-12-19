@@ -37,18 +37,34 @@ $isStatic = STATIC_EXPORT;
                 extend: {
                     colors: {
                         forest: {
-                            DEFAULT: '#1B5E20',
-                            light: '#2E7D32',
-                            dark: '#114015',
+                            DEFAULT: '#2B8A4E', // Official logo swan green
+                            light: '#3A9F60',
+                            dark: '#18522E',
                         },
                         mint: {
-                            DEFAULT: '#E8F5E9',
-                            soft: '#F4FBF5',
-                            deep: '#C8E6C9',
+                            DEFAULT: '#EAF5EE',
+                            soft: '#F5FAF7',
+                            deep: '#C3E4CE',
                         },
-                        amberGold: '#F9A825',
-                        crimsonAlert: '#C62828',
-                        charcoal: '#1E2421',
+                        terracotta: {
+                            DEFAULT: '#C85232', // Official logo center mortar
+                            light: '#F49D80',   // High-contrast tint for dark surfaces
+                            dark: '#A33E22',
+                            soft: '#FDF1ED',
+                        },
+                        brandBlue: {
+                            DEFAULT: '#267BC0', // Official logo arched text & arcs
+                            light: '#74BDF7',   // High-contrast tint for dark surfaces
+                            dark: '#1B5A8E',
+                            soft: '#EDF6FC',
+                        },
+                        roseRing: {
+                            DEFAULT: '#B9434E', // Official logo outer ring
+                            soft: '#FBEFF1',
+                        },
+                        amberGold: '#F49D80',
+                        crimsonAlert: '#B9434E',
+                        charcoal: '#1B2420',
                     }
                 }
             }
@@ -68,7 +84,7 @@ $isStatic = STATIC_EXPORT;
         .doctor-portrait:hover { transform: scale(1.025); }
 
         .nav-link { position: relative; transition: color 0.2s ease; }
-        .nav-link.active { color: #1B5E20; font-weight: 700; }
+        .nav-link.active { color: #2B8A4E; font-weight: 700; }
         .nav-link.active::after {
             content: '';
             position: absolute;
@@ -76,14 +92,17 @@ $isStatic = STATIC_EXPORT;
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #1B5E20, #2E7D32);
+            background: linear-gradient(90deg, #2B8A4E, #267BC0, #C85232);
             border-radius: 999px;
         }
 
         .hero-pattern {
-            background-color: #F4FBF5;
-            background-image: radial-gradient(rgba(27, 94, 32, 0.11) 0.9px, transparent 0.9px);
-            background-size: 24px 24px;
+            background-color: #F5FAF7;
+            background-image:
+                radial-gradient(rgba(43, 138, 78, 0.12) 1px, transparent 1px),
+                radial-gradient(rgba(38, 123, 192, 0.08) 1px, transparent 1px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
         }
 
         .glass-card {
@@ -94,7 +113,7 @@ $isStatic = STATIC_EXPORT;
         @media print {
             .no-print { display: none !important; }
             body { background: #fff !important; padding: 0 !important; }
-            .print-only-card { box-shadow: none !important; border: 2px solid #1B5E20 !important; }
+            .print-only-card { box-shadow: none !important; border: 2px solid #2B8A4E !important; }
         }
     </style>
 </head>
@@ -104,7 +123,8 @@ $isStatic = STATIC_EXPORT;
       data-wa-number="<?= e(clinic_cfg('whatsapp_intl')) ?>">
 
     <!-- ==================== TOP LIVE STATUS & QUICK CONTACT BAR ==================== -->
-    <div class="bg-forest-dark text-white text-xs py-2 border-b border-white/10 no-print">
+    <div class="h-1 w-full bg-gradient-to-r from-roseRing via-brandBlue to-forest no-print"></div>
+    <div class="bg-gradient-to-r from-forest-dark via-forest-dark to-brandBlue-dark text-white text-xs py-2 border-b border-white/10 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-medium <?= e($chamberStatus['badge_cls']) ?>">
@@ -113,13 +133,13 @@ $isStatic = STATIC_EXPORT;
                 </span>
             </div>
             <div class="hidden sm:flex items-center gap-4 text-mint/90">
-                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:text-amberGold transition-colors flex items-center gap-1.5 font-medium">
-                    <i class="fa-solid fa-phone text-amberGold"></i>
+                <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:text-terracotta-light transition-colors flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-phone text-terracotta-light"></i>
                     <span><?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?></span>
                 </a>
                 <span class="text-white/30">|</span>
                 <span class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-amberGold"></i>
+                    <i class="fa-solid fa-location-dot text-brandBlue-light"></i>
                     <span><?= e(t('trustChamberText')) ?></span>
                 </span>
             </div>
@@ -127,16 +147,16 @@ $isStatic = STATIC_EXPORT;
     </div>
 
     <!-- ==================== STICKY HEADER NAVBAR ==================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-mint no-print">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-brandBlue/15 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
                 <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 group text-left">
                     <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
-                         class="w-12 h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white">
+                         class="w-12 h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white ring-1 ring-roseRing/20">
                     <div class="leading-tight">
-                        <span class="block font-heading font-bold text-lg sm:text-xl text-forest"><?= e(t('brandName')) ?></span>
-                        <span class="block text-xs text-gray-500 font-medium"><?= e(t('doctorShortName')) ?> • <?= e(t('badgeRegShort')) ?></span>
+                        <span class="block font-heading font-bold text-lg sm:text-xl text-brandBlue-dark"><?= e(t('brandName')) ?></span>
+                        <span class="block text-xs text-forest font-medium"><?= e(t('doctorShortName')) ?> • <span class="text-terracotta"><?= e(t('badgeRegShort')) ?></span></span>
                     </div>
                 </a>
 
@@ -157,21 +177,21 @@ $isStatic = STATIC_EXPORT;
                         $staticFile = ($activePage === 'home' ? 'index' : $activePage) . '.html';
                     ?>
                         <a href="<?= e(is_bn() ? 'en/' . $staticFile : '../' . $staticFile) ?>"
-                           class="inline-flex items-center gap-1.5 bg-mint hover:bg-forest hover:text-white text-forest border border-forest/20 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
+                           class="inline-flex items-center gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
                             <i class="fa-solid fa-globe text-sm"></i>
                             <span><?= is_bn() ? 'EN' : 'বাংলা' ?></span>
                         </a>
                     <?php else: ?>
                         <a href="<?= e(lang_switch_url(is_bn() ? 'en' : 'bn')) ?>"
                            aria-label="Switch Language"
-                           class="inline-flex items-center gap-1.5 bg-mint hover:bg-forest hover:text-white text-forest border border-forest/20 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
+                           class="inline-flex items-center gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
                             <i class="fa-solid fa-globe text-sm"></i>
                             <span><?= is_bn() ? 'EN' : 'বাংলা' ?></span>
                         </a>
                     <?php endif; ?>
 
                     <a href="<?= e(page_url('appointment')) ?>"
-                       class="hidden md:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                       class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('navCta')) ?></span>
                     </a>

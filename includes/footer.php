@@ -5,7 +5,7 @@ $isStatic = STATIC_EXPORT;
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-forest-dark text-white pt-12 pb-8 mt-auto no-print">
+    <footer class="bg-gradient-to-br from-forest-dark via-forest-dark to-brandBlue-dark text-white pt-12 pb-8 mt-auto no-print border-t-4 border-terracotta">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
                 <div class="space-y-3">
@@ -14,7 +14,7 @@ $isStatic = STATIC_EXPORT;
                              class="w-12 h-12 rounded-full object-contain bg-white p-0.5 shadow-sm shrink-0">
                         <div>
                             <h3 class="font-heading font-bold text-lg text-white"><?= e(t('brandName')) ?></h3>
-                            <p class="text-xs text-mint/80"><?= e(t('doctorFullName')) ?> • <?= e(t('regBadge')) ?></p>
+                            <p class="text-xs text-brandBlue-light font-medium"><?= e(t('doctorFullName')) ?> • <?= e(t('regBadge')) ?></p>
                         </div>
                     </div>
                     <p class="text-sm text-mint/80 leading-relaxed">
@@ -23,7 +23,7 @@ $isStatic = STATIC_EXPORT;
                 </div>
 
                 <div class="space-y-2.5 text-sm">
-                    <h4 class="font-heading font-bold text-amberGold uppercase tracking-wider text-xs">
+                    <h4 class="font-heading font-bold text-terracotta-light uppercase tracking-wider text-xs">
                         <?= is_bn() ? 'দ্রুত লিঙ্কসমূহ' : 'Quick Links' ?>
                     </h4>
                     <div class="grid grid-cols-2 gap-2 text-mint/85">
@@ -38,15 +38,15 @@ $isStatic = STATIC_EXPORT;
                 </div>
 
                 <div class="space-y-2.5 text-sm">
-                    <h4 class="font-heading font-bold text-amberGold uppercase tracking-wider text-xs">
+                    <h4 class="font-heading font-bold text-brandBlue-light uppercase tracking-wider text-xs">
                         <?= is_bn() ? 'চেম্বার ও জরুরি যোগাযোগ' : 'Chamber & Emergency' ?>
                     </h4>
                     <p class="text-mint/85 flex items-start gap-2">
-                        <i class="fa-solid fa-location-dot text-amberGold mt-1"></i>
+                        <i class="fa-solid fa-location-dot text-terracotta-light mt-1"></i>
                         <span><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></span>
                     </p>
                     <p class="text-mint/90 flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-amberGold"></i>
+                        <i class="fa-solid fa-phone text-terracotta-light"></i>
                         <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:underline font-semibold">
                             <?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?>
                         </a>
@@ -56,7 +56,7 @@ $isStatic = STATIC_EXPORT;
                         </a>
                     </p>
                     <p class="text-mint/80 flex items-center gap-2">
-                        <i class="fa-regular fa-envelope text-amberGold"></i>
+                        <i class="fa-regular fa-envelope text-brandBlue-light"></i>
                         <span><?= e(clinic_cfg('email')) ?></span>
                     </p>
                 </div>
@@ -67,7 +67,7 @@ $isStatic = STATIC_EXPORT;
                 <div class="flex items-center gap-4">
                     <span><?= e(t('footerSub')) ?></span>
                     <?php if (!$isStatic): ?>
-                        <a href="admin.php" class="text-mint/70 hover:text-amberGold transition-colors">
+                        <a href="admin.php" class="text-mint/70 hover:text-terracotta-light transition-colors">
                             <i class="fa-solid fa-user-lock mr-1"></i><?= is_bn() ? 'ডাক্তার লগইন' : 'Doctor Login' ?>
                         </a>
                     <?php endif; ?>
@@ -77,15 +77,15 @@ $isStatic = STATIC_EXPORT;
     </footer>
 
     <!-- ==================== MOBILE STICKY BOTTOM ACTION BAR ==================== -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 py-2 no-print">
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-brandBlue/15 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 py-2 no-print">
         <div class="grid grid-cols-3 gap-2">
-            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="flex items-center justify-center gap-1.5 bg-crimsonAlert text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
+            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="flex items-center justify-center gap-1.5 bg-roseRing text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-solid fa-phone"></i><span><?= e(t('stickyCall')) ?></span>
             </a>
-            <a href="<?= e(page_url('appointment')) ?>" class="flex items-center justify-center gap-1.5 bg-forest text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
+            <a href="<?= e(page_url('appointment')) ?>" class="flex items-center justify-center gap-1.5 bg-terracotta text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-regular fa-calendar-check"></i><span><?= e(t('stickySerial')) ?></span>
             </a>
-            <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-[#25D366] text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
+            <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-forest text-white font-heading font-semibold text-xs py-2.5 rounded-xl shadow-sm">
                 <i class="fa-brands fa-whatsapp text-base"></i><span><?= e(t('stickyWa')) ?></span>
             </a>
         </div>

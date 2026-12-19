@@ -64,9 +64,9 @@ require __DIR__ . '/includes/header.php';
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <!-- Schedule & Fees Summary -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 no-print">
-            <div class="bg-white rounded-2xl p-6 border border-mint shadow-sm">
-                <h3 class="font-heading font-bold text-lg text-forest mb-2 flex items-center gap-2">
-                    <i class="fa-regular fa-clock text-amberGold"></i>
+            <div class="bg-white rounded-2xl p-6 border border-brandBlue/15 border-t-4 border-t-brandBlue shadow-sm">
+                <h3 class="font-heading font-bold text-lg text-brandBlue-dark mb-2 flex items-center gap-2">
+                    <i class="fa-regular fa-clock text-brandBlue"></i>
                     <span><?= e(t('hoursTitle')) ?></span>
                 </h3>
                 <p class="text-sm text-gray-800"><strong><?= e(t('hoursSatMonWedLabel')) ?>:</strong> <?= e(t('hoursSatMonWedVal')) ?></p>
@@ -74,9 +74,9 @@ require __DIR__ . '/includes/header.php';
                 <p class="text-sm text-gray-700 mt-1"><strong><?= e(t('hoursFriLabel')) ?>:</strong> <?= e(t('hoursFriVal')) ?></p>
             </div>
             <?php $fees = clinic_cfg('fees', CLINIC_CONFIG['fees']); ?>
-            <div class="bg-white rounded-2xl p-6 border border-mint shadow-sm">
-                <h3 class="font-heading font-bold text-lg text-forest mb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-money-bill-wave text-amberGold"></i>
+            <div class="bg-white rounded-2xl p-6 border border-terracotta/15 border-t-4 border-t-terracotta shadow-sm">
+                <h3 class="font-heading font-bold text-lg text-terracotta mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-money-bill-wave text-terracotta"></i>
                     <span><?= e(t('feesTitle')) ?></span>
                 </h3>
                 <p class="text-sm text-gray-800">

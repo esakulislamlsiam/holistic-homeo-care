@@ -15,14 +15,14 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 lg:py-20 bg-mint-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="inline-block bg-white border border-forest/20 text-forest font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('aboutTag')) ?></span>
+            <span class="inline-block bg-white border border-brandBlue/25 text-brandBlue font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('aboutTag')) ?></span>
             <h1 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal"><?= e(t('aboutHeading')) ?></h1>
-            <p class="text-forest font-semibold mt-2"><?= e(t('aboutDesignation')) ?></p>
+            <p class="text-terracotta font-semibold mt-2"><?= e(t('aboutDesignation')) ?></p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-5">
-                <div class="bg-white rounded-3xl p-4 shadow-lg border border-mint">
+                <div class="bg-white rounded-3xl p-4 shadow-lg border border-brandBlue/15">
                     <img src="<?= e($portrait) ?>" alt="<?= e(t('doctorFullName')) ?>"
                          class="doctor-portrait w-full rounded-2xl aspect-[4/5] object-cover object-top">
                     <div class="mt-4 p-4 bg-mint-soft rounded-2xl border border-forest/10 space-y-2.5 text-sm">
@@ -31,15 +31,15 @@ require __DIR__ . '/includes/header.php';
                             <span><?= e(t('trustDegreeText')) ?></span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-award text-amberGold w-5"></i>
+                            <i class="fa-solid fa-award text-brandBlue w-5"></i>
                             <span><?= e(t('trustTrainingText')) ?></span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-certificate text-forest w-5"></i>
+                            <i class="fa-solid fa-certificate text-terracotta w-5"></i>
                             <span><?= e(t('regBadge')) ?></span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-hospital text-forest w-5"></i>
+                            <i class="fa-solid fa-hospital text-roseRing w-5"></i>
                             <span><?= e(t('trustChamberText')) ?></span>
                         </div>
                     </div>
@@ -67,8 +67,8 @@ require __DIR__ . '/includes/header.php';
                             <?= is_bn() ? 'শিশু, বৃদ্ধ এবং গর্ভবতী মায়েদের জন্য শতভাগ নিরাপদ ও মৃদু হোমিও ওষুধ।' : 'Gentle, non-toxic homeopathic remedies safe for children, seniors, and expecting mothers.' ?>
                         </p>
                     </div>
-                    <div class="bg-white rounded-2xl p-5 border border-mint shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center mb-3">
+                    <div class="bg-white rounded-2xl p-5 border border-brandBlue/15 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-brandBlue-soft text-brandBlue flex items-center justify-center mb-3">
                             <i class="fa-solid fa-user-lock text-lg"></i>
                         </div>
                         <h3 class="font-heading font-bold text-charcoal mb-1">
@@ -81,11 +81,11 @@ require __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="<?= e(page_url('appointment')) ?>" class="bg-forest hover:bg-forest-dark text-white font-heading font-semibold px-7 py-3.5 rounded-full shadow-md transition-all inline-flex items-center gap-2">
+                    <a href="<?= e(page_url('appointment')) ?>" class="bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold px-7 py-3.5 rounded-full shadow-md transition-all inline-flex items-center gap-2">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('heroCtaPrimary')) ?></span>
                     </a>
-                    <a href="<?= e(page_url('services')) ?>" class="bg-white hover:bg-mint text-forest border border-forest/25 font-heading font-semibold px-7 py-3.5 rounded-full transition-all inline-flex items-center gap-2">
+                    <a href="<?= e(page_url('services')) ?>" class="bg-white hover:bg-brandBlue-soft text-brandBlue border border-brandBlue/25 font-heading font-semibold px-7 py-3.5 rounded-full transition-all inline-flex items-center gap-2">
                         <span><?= e(t('homeExploreBtn')) ?></span>
                     </a>
                 </div>

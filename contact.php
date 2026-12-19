@@ -41,14 +41,14 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 lg:py-20 bg-mint-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="text-center max-w-2xl mx-auto">
-            <span class="inline-block bg-white border border-forest/20 text-forest font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('contactTag')) ?></span>
+            <span class="inline-block bg-white border border-brandBlue/25 text-brandBlue font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('contactTag')) ?></span>
             <h1 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal"><?= t('contactHeading') ?></h1>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <!-- Chamber Details -->
-            <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-md border border-mint space-y-5">
-                <h2 class="font-heading font-bold text-2xl text-forest"><?= e(t('brandName')) ?></h2>
+            <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-md border border-brandBlue/15 border-t-4 border-t-brandBlue space-y-5">
+                <h2 class="font-heading font-bold text-2xl text-brandBlue-dark"><?= e(t('brandName')) ?></h2>
                 <div class="space-y-4 text-sm">
                     <div class="flex items-start gap-3">
                         <div class="w-9 h-9 rounded-xl bg-mint text-forest flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
@@ -59,10 +59,10 @@ require __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-red-50 text-crimsonAlert flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
+                        <div class="w-9 h-9 rounded-xl bg-roseRing-soft text-roseRing flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'মোবাইল নম্বর' : 'Phone Numbers' ?></strong>
-                            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="text-crimsonAlert font-bold block hover:underline">
+                            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="text-roseRing font-bold block hover:underline">
                                 <?= e(is_bn() ? clinic_cfg('phone_primary_bn') . ' (' . clinic_cfg('phone_primary_fmt') . ')' : clinic_cfg('phone_primary_fmt')) ?>
                             </a>
                             <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="text-forest font-bold block hover:underline">
@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-mint text-forest flex items-center justify-center shrink-0"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="w-9 h-9 rounded-xl bg-brandBlue-soft text-brandBlue flex items-center justify-center shrink-0"><i class="fa-regular fa-envelope"></i></div>
                         <div>
                             <strong class="block text-charcoal"><?= is_bn() ? 'ইমেইল ও ওয়েবসাইট' : 'Email & Website' ?></strong>
                             <span class="text-gray-600 block"><?= e(clinic_cfg('email')) ?></span>

@@ -16,21 +16,21 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 lg:py-16 bg-mint-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="text-center max-w-2xl mx-auto space-y-3">
-            <span class="inline-block bg-white border border-forest/20 text-forest font-heading font-semibold text-xs px-4 py-1 rounded-full">
+            <span class="inline-block bg-white border border-brandBlue/25 text-brandBlue font-heading font-semibold text-xs px-4 py-1 rounded-full">
                 <?= e(t('galleryTag')) ?>
             </span>
             <h1 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal"><?= t('galleryHeading') ?></h1>
             <p class="text-gray-600 text-sm sm:text-base"><?= e(t('gallerySub')) ?></p>
-            <div class="inline-flex items-center gap-2 bg-amber-50 border border-amberGold/50 text-amber-950 font-heading font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl">
-                <i class="fa-solid fa-heart-pulse text-crimsonAlert"></i>
+            <div class="inline-flex items-center gap-2 bg-terracotta-soft border border-terracotta/30 text-terracotta-dark font-heading font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl">
+                <i class="fa-solid fa-heart-pulse text-roseRing"></i>
                 <span>“<?= e(t('motto')) ?>”</span>
             </div>
         </div>
 
         <!-- All 7 Patient Case Videos -->
         <div class="space-y-6">
-            <h2 class="font-heading font-bold text-2xl text-forest flex items-center gap-2">
-                <i class="fa-solid fa-video"></i>
+            <h2 class="font-heading font-bold text-2xl text-brandBlue-dark flex items-center gap-2">
+                <i class="fa-solid fa-video text-terracotta"></i>
                 <span><?= is_bn() ? 'রোগীর ভিডিও ও কেস অভিজ্ঞতা (৭টি)' : 'Patient Case Videos (7)' ?></span>
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
                             </video>
                         </div>
                         <div class="pt-3 px-1">
-                            <span class="text-[11px] font-heading font-bold bg-mint-soft text-forest px-2.5 py-0.5 rounded-full">
+                            <span class="text-[11px] font-heading font-bold bg-brandBlue-soft text-brandBlue px-2.5 py-0.5 rounded-full">
                                 <?= e(is_bn() ? $vid['tag_bn'] : $vid['tag_en']) ?>
                             </span>
                             <h3 class="font-heading font-bold text-sm text-charcoal mt-2">

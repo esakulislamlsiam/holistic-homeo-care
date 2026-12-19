@@ -12,9 +12,9 @@ $timeSlots      = get_time_slots();
 $services       = get_services_catalog();
 $fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
 ?>
-<div class="bg-white rounded-3xl shadow-xl border border-mint overflow-hidden">
-    <div class="bg-gradient-to-r from-forest-dark via-forest to-forest-light text-white p-6 sm:p-8 text-center">
-        <span class="inline-flex items-center gap-2 bg-white/15 text-amberGold text-xs font-heading font-semibold px-3 py-1 rounded-full mb-2">
+<div class="bg-white rounded-3xl shadow-xl border border-brandBlue/20 overflow-hidden">
+    <div class="bg-gradient-to-r from-forest-dark via-forest to-brandBlue-dark text-white p-6 sm:p-8 text-center border-b-4 border-terracotta">
+        <span class="inline-flex items-center gap-2 bg-white/15 text-terracotta-light text-xs font-heading font-semibold px-3 py-1 rounded-full mb-2">
             <i class="fa-solid fa-ticket"></i>
             <span><?= is_bn() ? 'তাৎক্ষণিক ডিজিটাল সিরিয়াল টোকেন' : 'Instant Digital Serial Token' ?></span>
         </span>
@@ -45,20 +45,20 @@ $fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="visit_type" value="followup" class="peer sr-only" data-fee="<?= (int) $fees['followup'] ?>">
-                        <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-mint-soft transition-all">
+                        <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-brandBlue peer-checked:bg-brandBlue-soft transition-all">
                             <div class="flex items-center justify-between">
                                 <span class="font-heading font-bold text-sm text-charcoal"><?= is_bn() ? 'পুরাতন / ফলো-আপ' : 'Follow-up' ?></span>
-                                <span class="text-xs font-bold bg-emerald-700 text-white px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['followup'])) ?>৳</span>
+                                <span class="text-xs font-bold bg-brandBlue text-white px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['followup'])) ?>৳</span>
                             </div>
                             <p class="text-xs text-gray-500 mt-1"><?= is_bn() ? 'পূর্ববর্তী রোগীদের জন্য' : 'Returning patients' ?></p>
                         </div>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="visit_type" value="online" class="peer sr-only" data-fee="<?= (int) $fees['online'] ?>">
-                        <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-mint-soft transition-all">
+                        <div class="p-3.5 rounded-2xl border-2 border-gray-200 peer-checked:border-terracotta peer-checked:bg-terracotta-soft transition-all">
                             <div class="flex items-center justify-between">
                                 <span class="font-heading font-bold text-sm text-charcoal"><?= is_bn() ? 'অনলাইন ভিডিও' : 'Online Video' ?></span>
-                                <span class="text-xs font-bold bg-amberGold text-charcoal px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['online'])) ?>৳</span>
+                                <span class="text-xs font-bold bg-terracotta text-white px-2 py-0.5 rounded-full"><?= e(bn_digits($fees['online'])) ?>৳</span>
                             </div>
                             <p class="text-xs text-gray-500 mt-1"><?= is_bn() ? 'WhatsApp ভিডিও কল' : 'WhatsApp video call' ?></p>
                         </div>
@@ -174,14 +174,14 @@ $fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
                 </div>
                 <div class="font-heading font-bold text-forest shrink-0">
                     <?= is_bn() ? 'সম্ভাব্য ফি:' : 'Estimated Fee:' ?>
-                    <span id="live-fee-badge" class="text-crimsonAlert"><?= e(is_bn() ? bn_digits($fees['new']) . ' টাকা' : $fees['new'] . ' BDT') ?></span>
+                    <span id="live-fee-badge" class="text-terracotta font-extrabold"><?= e(is_bn() ? bn_digits($fees['new']) . ' টাকা' : $fees['new'] . ' BDT') ?></span>
                 </div>
             </div>
 
             <!-- Submit Buttons -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <button type="submit"
-                        class="w-full bg-forest hover:bg-forest-dark text-white font-heading font-bold text-base py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                        class="w-full bg-terracotta hover:bg-terracotta-dark text-white font-heading font-bold text-base py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-ticket"></i>
                     <span><?= is_bn() ? 'সিরিয়াল বুক করুন ও টোকেন নিন' : 'Confirm Serial & Get Token' ?></span>
                 </button>

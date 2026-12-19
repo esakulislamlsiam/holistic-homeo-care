@@ -16,7 +16,7 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 lg:py-20 bg-mint-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="inline-block bg-white border border-forest/20 text-forest font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('servicesTag')) ?></span>
+            <span class="inline-block bg-white border border-brandBlue/25 text-brandBlue font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('servicesTag')) ?></span>
             <h1 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal"><?= t('servicesHeading') ?></h1>
             <p class="text-gray-600 mt-2 text-sm sm:text-base"><?= e(t('servicesSub')) ?></p>
         </div>
@@ -24,10 +24,10 @@ require __DIR__ . '/includes/header.php';
         <!-- Category Filter Tabs + Search -->
         <div class="max-w-4xl mx-auto mb-10 space-y-4">
             <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brandBlue/60"></i>
                 <input id="symptom-search-input" type="search"
                        placeholder="<?= is_bn() ? 'রোগের নাম বা লক্ষণ লিখে খুঁজুন...' : 'Search disease or symptoms...' ?>"
-                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-forest/20 shadow-sm focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-brandBlue/25 shadow-sm focus:border-brandBlue focus:ring-2 focus:ring-brandBlue/20 outline-none text-sm">
             </div>
             <div class="flex flex-wrap justify-center gap-2">
                 <button type="button" data-filter-cat="all" class="px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-semibold bg-forest text-white shadow-sm transition-all">
@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
                             <?= is_bn() ? 'পার্শ্বপ্রতিক্রিয়ামুক্ত চিকিৎসা' : 'Side-effect free care' ?>
                         </span>
                         <a href="<?= e(page_url('appointment', ['service' => $srv['id']])) ?>"
-                           class="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-heading font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">
+                           class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">
                             <span><?= is_bn() ? 'সিরিয়াল নিন' : 'Book Serial' ?></span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>

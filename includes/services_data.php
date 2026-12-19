@@ -11,7 +11,7 @@ function get_default_services_catalog(): array
         [
             'id'           => 'chronic',
             'icon'         => 'fa-solid fa-notes-medical',
-            'color_bg'     => 'bg-emerald-50 text-forest',
+            'color_bg'     => 'bg-mint text-forest',
             'title_bn'     => 'জটিল ও কঠিন রোগের চিকিৎসা',
             'title_en'     => 'Chronic & Complex Diseases',
             'short_bn'     => 'অ্যালার্জি, চর্মরোগ, বাত-ব্যথা, মাইগ্রেন, হাঁপানি ও গ্যাস্ট্রিক সমস্যার মূল থেকে স্থায়ী সমাধান।',
@@ -24,7 +24,7 @@ function get_default_services_catalog(): array
         [
             'id'           => 'gynecology',
             'icon'         => 'fa-solid fa-person-pregnant',
-            'color_bg'     => 'bg-rose-50 text-rose-700',
+            'color_bg'     => 'bg-roseRing-soft text-roseRing',
             'title_bn'     => 'স্ত্রী রোগ ও মাতৃত্বকালীন যত্ন',
             'title_en'     => 'Gynecology & Maternal Care',
             'short_bn'     => 'হরমোনাল সমস্যা, অনিয়মিত মাসিক, পিসিওএস ও নারীদের গোপন রোগের নিরাপদ চিকিৎসা।',
@@ -37,7 +37,7 @@ function get_default_services_catalog(): array
         [
             'id'           => 'pediatrics',
             'icon'         => 'fa-solid fa-child-reaching',
-            'color_bg'     => 'bg-sky-50 text-sky-700',
+            'color_bg'     => 'bg-brandBlue-soft text-brandBlue',
             'title_bn'     => 'শিশু রোগ ও শারীরিক বিকাশ',
             'title_en'     => 'Pediatrics & Child Immunity',
             'short_bn'     => 'সর্দি-কাশি, টনসিল, ক্ষুধামন্দা ও শিশুদের প্রাকৃতিক রোগ প্রতিরোধ ক্ষমতা বৃদ্ধি।',
@@ -50,7 +50,7 @@ function get_default_services_catalog(): array
         [
             'id'           => 'sexual',
             'icon'         => 'fa-solid fa-user-shield',
-            'color_bg'     => 'bg-amber-50 text-amber-800',
+            'color_bg'     => 'bg-terracotta-soft text-terracotta',
             'title_bn'     => 'যৌন স্বাস্থ্য ও বন্ধ্যাত্ব চিকিৎসা',
             'title_en'     => 'Sexual Health & Infertility',
             'short_bn'     => 'সম্পূর্ণ গোপনীয়তা রক্ষা করে স্থায়ী, প্রাকৃতিক ও পার্শ্বপ্রতিক্রিয়ামুক্ত সমাধান।',

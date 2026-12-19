@@ -109,9 +109,7 @@ require __DIR__ . '/includes/header.php';
             <!-- Instant Printable Digital Serial Receipt -->
             <div class="bg-white rounded-3xl shadow-xl border-2 border-forest/30 p-6 sm:p-10 print-only-card">
                 <div class="text-center space-y-3 pb-6 border-b border-dashed border-gray-300">
-                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-forest mx-auto flex items-center justify-center text-3xl no-print">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
+                    <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>" class="w-16 h-16 mx-auto rounded-full object-contain">
                     <h1 class="font-heading font-bold text-2xl sm:text-3xl text-forest">
                         <?= is_bn() ? 'সিরিয়াল বুকিং সফল হয়েছে!' : 'Appointment Serial Confirmed!' ?>
                     </h1>

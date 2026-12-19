@@ -10,9 +10,8 @@ $isStatic = STATIC_EXPORT;
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
                 <div class="space-y-3">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-                            <i class="fa-solid fa-leaf text-amberGold text-lg"></i>
-                        </div>
+                        <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
+                             class="w-12 h-12 rounded-full object-contain bg-white p-0.5 shadow-sm shrink-0">
                         <div>
                             <h3 class="font-heading font-bold text-lg text-white"><?= e(t('brandName')) ?></h3>
                             <p class="text-xs text-mint/80"><?= e(t('doctorFullName')) ?> • <?= e(t('regBadge')) ?></p>

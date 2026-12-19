@@ -18,6 +18,7 @@ $isStatic = STATIC_EXPORT;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <link rel="icon" type="image/png" href="<?= e(asset_url('assets/images/logo.png')) ?>">
     <meta name="description" content="<?= e(t('doctorFullName') . ' — ' . t('heroSubtitle') . ' ' . t('trustChamberText')) ?>">
 
     <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, Inter & Plus Jakarta Sans -->
@@ -131,9 +132,8 @@ $isStatic = STATIC_EXPORT;
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
                 <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 group text-left">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-forest to-forest-light text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
-                        <i class="fa-solid fa-leaf text-xl text-amberGold"></i>
-                    </div>
+                    <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
+                         class="w-12 h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white">
                     <div class="leading-tight">
                         <span class="block font-heading font-bold text-lg sm:text-xl text-forest"><?= e(t('brandName')) ?></span>
                         <span class="block text-xs text-gray-500 font-medium"><?= e(t('doctorShortName')) ?> • <?= e(t('badgeRegShort')) ?></span>

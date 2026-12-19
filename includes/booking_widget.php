@@ -174,7 +174,7 @@ $fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
                 </div>
                 <div class="font-heading font-bold text-forest shrink-0">
                     <?= is_bn() ? 'সম্ভাব্য ফি:' : 'Estimated Fee:' ?>
-                    <span id="live-fee-badge" class="text-crimsonAlert"><?= is_bn() ? '৫০০ টাকা' : '500 BDT' ?></span>
+                    <span id="live-fee-badge" class="text-crimsonAlert"><?= e(is_bn() ? bn_digits($fees['new']) . ' টাকা' : $fees['new'] . ' BDT') ?></span>
                 </div>
             </div>
 

@@ -66,8 +66,8 @@ const CLINIC_CONFIG = [
     'chamber_open_hour'     => 15, // 3:00 PM (Sat - Thu)
     'chamber_close_hour'    => 20, // 8:00 PM
     'fees' => [
-        'new'      => 500,
-        'followup' => 300,
+        'new'      => 300,
+        'followup' => 200,
         'online'   => 500,
     ],
     // Change this password before deploying to production

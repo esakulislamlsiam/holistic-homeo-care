@@ -38,7 +38,7 @@
         function updateFeeDisplay() {
             const checked = bookingForm.querySelector('input[name="visit_type"]:checked');
             if (!checked || !feeBadge) return;
-            const fee = checked.dataset.fee || '500';
+            const fee = checked.dataset.fee || '300';
             feeBadge.textContent = lang === 'bn' ? `${toBnDigits(fee)} টাকা` : `${fee} BDT`;
         }
 
@@ -119,7 +119,7 @@
                 const slotEl = bookingForm.querySelector('[name="time_slot"]');
                 const slotText = slotEl.options[slotEl.selectedIndex].text.split('(')[0].trim();
                 const visitRadio = bookingForm.querySelector('input[name="visit_type"]:checked');
-                const fee = visitRadio ? visitRadio.dataset.fee : '500';
+                const fee = visitRadio ? visitRadio.dataset.fee : '300';
                 const visitType = visitRadio ? visitRadio.value : 'new';
                 const problem = bookingForm.querySelector('[name="problem"]').value.trim();
 
@@ -135,7 +135,7 @@
                 const waMsg = buildWhatsAppText(serialCode);
                 const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
 
-                const wrapper = bookingForm.closest('.bg-white.rounded-3xl');
+                const wrapper = bookingForm.closest('#hhc-booking-card') || bookingForm.closest('.bg-white');
                 if (wrapper) {
                     wrapper.innerHTML = `
                         <div class="p-6 sm:p-10 text-center space-y-5">

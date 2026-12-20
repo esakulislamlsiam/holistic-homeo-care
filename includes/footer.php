@@ -69,11 +69,21 @@ $isStatic = STATIC_EXPORT;
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mint/75">
-                <p><?= e(t('footerCopy')) ?></p>
-                <div class="flex items-center gap-4">
-                    <span><?= e(t('footerSub')) ?></span>
+            <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-mint/80">
+                <p class="text-center md:text-left"><?= e(t('footerCopy')) ?></p>
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <span class="text-mint/75"><?= e(t('footerSub')) ?></span>
+                    <span class="hidden sm:inline text-white/25">|</span>
+                    <a href="https://wa.me/8801631293505" target="_blank" rel="noopener noreferrer"
+                       aria-label="Design and Developed by Zayvik (WhatsApp 01631293505)"
+                       class="inline-flex items-center gap-2 text-white/90 hover:text-white transition-opacity group">
+                        <span><?= is_bn() ? 'ডিজাইন ও ডেভলপড বাই' : 'Design & Developed by' ?></span>
+                        <span class="inline-flex items-center bg-white/95 group-hover:bg-white px-2 py-0.5 rounded shadow-sm transition-colors">
+                            <img src="<?= e(asset_url('assets/images/zayvik-logo.png')) ?>" alt="Zayvik" width="70" height="24" loading="lazy" decoding="async" class="h-4 sm:h-[18px] w-auto object-contain">
+                        </span>
+                    </a>
                     <?php if (!$isStatic): ?>
+                        <span class="text-white/25">|</span>
                         <a href="admin.php" class="text-mint/70 hover:text-terracotta-light transition-colors">
                             <i class="fa-solid fa-user-lock mr-1"></i><?= is_bn() ? 'ডাক্তার লগইন' : 'Doctor Login' ?>
                         </a>

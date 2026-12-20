@@ -27,12 +27,7 @@ body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en h4, body.lang-en
 }
 
 .hero-pattern {
-    background-color: #F5FAF7;
-    background-image:
-        radial-gradient(rgba(43, 138, 78, 0.12) 1px, transparent 1px),
-        radial-gradient(rgba(38, 123, 192, 0.08) 1px, transparent 1px);
-    background-size: 26px 26px;
-    background-position: 0 0, 13px 13px;
+    background: linear-gradient(180deg, #F8FAF7 0%, #F2F7F4 100%);
 }
 
 .glass-card {

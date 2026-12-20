@@ -10,8 +10,8 @@ require_once __DIR__ . '/includes/services_data.php';
 $activePage = 'appointment';
 $pageTitle  = t('navAppointment') . ' | ' . t('brandName');
 $pageDescription = is_bn()
-    ? 'ডাঃ মোঃ শামীম খানের অনলাইন অ্যাপয়েন্টমেন্ট ও ডিজিটাল সিরিয়াল টোকেন নিন। নতুন রোগী ৩০০ টাকা, পুরাতন ২০০ টাকা ও অনলাইন ভিডিও পরামর্শ ৫০০ টাকা।'
-    : 'Book an online appointment and receive an instant digital serial token with Dr. Md. Shamim Khan at Holistic Homeo Care, Pabna or via video call.';
+    ? 'ডাঃ মোঃ শামীম খানের অনলাইন অ্যাপয়েন্টমেন্ট ও সিরিয়াল বুক করুন। নতুন রোগী ৩০০ টাকা, পুরাতন ২০০ টাকা ও অনলাইন ভিডিও পরামর্শ ৩০০ টাকা।'
+    : 'Book an online appointment with Dr. Md. Shamim Khan at Holistic Homeo Care, Pabna or via WhatsApp video consultation (300 BDT).';
 
 $bookedRecord = null;
 $errors       = [];

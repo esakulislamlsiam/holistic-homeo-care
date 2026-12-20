@@ -68,7 +68,7 @@ const CLINIC_CONFIG = [
     'fees' => [
         'new'      => 300,
         'followup' => 200,
-        'online'   => 500,
+        'online'   => 300,
     ],
     // Change this password before deploying to production
     'admin_password' => 'shamim@26915',

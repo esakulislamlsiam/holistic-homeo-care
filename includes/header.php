@@ -40,7 +40,7 @@ $schemaGraph = [
         'description' => t('heroSubtitle'),
         'telephone' => ['+88' . clinic_cfg('phone_primary'), '+88' . clinic_cfg('phone_sec')],
         'email' => clinic_cfg('email'),
-        'priceRange' => ($fees['followup'] ?? 200) . '-' . ($fees['online'] ?? 500) . ' BDT',
+        'priceRange' => ($fees['followup'] ?? 200) . '-' . ($fees['online'] ?? 300) . ' BDT',
         'medicalSpecialty' => 'Homeopathic',
         'address' => [
             '@type' => 'PostalAddress',
@@ -101,7 +101,7 @@ if (!empty($extraJsonLd) && is_array($extraJsonLd)) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="<?= e(APP_LANG) ?>" class="scroll-smooth">
+<html lang="<?= e(APP_LANG) ?>" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -153,22 +153,22 @@ if (!empty($extraJsonLd) && is_array($extraJsonLd)) {
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $schemaGraph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 </head>
-<body class="lang-<?= e(APP_LANG) ?> bg-white text-charcoal antialiased pb-20 md:pb-0 flex flex-col min-h-screen"
+<body class="lang-<?= e(APP_LANG) ?> bg-white text-charcoal antialiased pb-24 md:pb-0 flex flex-col min-h-screen overflow-x-hidden"
       data-static-mode="<?= $isStatic ? '1' : '0' ?>"
       data-lang="<?= e(APP_LANG) ?>"
       data-wa-number="<?= e(clinic_cfg('whatsapp_intl')) ?>">
 
     <!-- ==================== TOP LIVE STATUS & QUICK CONTACT BAR ==================== -->
     <div class="h-1 w-full bg-gradient-to-r from-roseRing via-brandBlue to-forest no-print"></div>
-    <div class="bg-gradient-to-r from-forest-dark via-forest-dark to-brandBlue-dark text-white text-xs py-2 border-b border-white/10 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-medium <?= e($chamberStatus['badge_cls']) ?>">
-                    <span class="w-2 h-2 rounded-full <?= e($chamberStatus['dot_cls']) ?>"></span>
-                    <span><?= e(is_bn() ? $chamberStatus['label_bn'] : $chamberStatus['label_en']) ?></span>
+    <div class="bg-forest-dark text-white text-xs py-1.5 sm:py-2 border-b border-white/10 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 max-w-full">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-medium max-w-full <?= e($chamberStatus['badge_cls']) ?>">
+                    <span class="w-2 h-2 rounded-full shrink-0 <?= e($chamberStatus['dot_cls']) ?>"></span>
+                    <span class="truncate"><?= e(is_bn() ? $chamberStatus['label_bn'] : $chamberStatus['label_en']) ?></span>
                 </span>
             </div>
-            <div class="hidden sm:flex items-center gap-4 text-mint/90">
+            <div class="hidden sm:flex items-center gap-4 text-mint/90 shrink-0">
                 <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="hover:text-terracotta-light transition-colors flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-phone text-terracotta-light"></i>
                     <span><?= e(is_bn() ? clinic_cfg('phone_primary_bn') : clinic_cfg('phone_primary_fmt')) ?></span>
@@ -183,22 +183,26 @@ if (!empty($extraJsonLd) && is_array($extraJsonLd)) {
     </div>
 
     <!-- ==================== STICKY HEADER NAVBAR ==================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-brandBlue/15 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 min-h-[4.25rem] sm:min-h-[5rem] py-2">
                 <!-- Brand Logo -->
-                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 group text-left">
+                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-2 sm:gap-3 group text-left min-w-0 flex-1 pr-1">
                     <img src="<?= e(asset_url('assets/images/logo.png')) ?>" alt="<?= e(t('brandName')) ?>"
                          width="48" height="48" decoding="async"
-                         class="w-12 h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white ring-1 ring-roseRing/20">
-                    <div class="leading-tight">
-                        <span class="block font-heading font-bold text-lg sm:text-xl text-brandBlue-dark"><?= e(t('brandName')) ?></span>
-                        <span class="block text-xs text-forest font-medium"><?= e(t('doctorShortName')) ?> • <span class="text-terracotta"><?= e(t('badgeRegShort')) ?></span></span>
+                         class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white ring-1 ring-stone-200">
+                    <div class="leading-snug min-w-0">
+                        <span class="block font-heading font-bold text-[15px] sm:text-xl text-brandBlue-dark truncate"><?= e(t('brandName')) ?></span>
+                        <span class="block text-[11px] sm:text-xs text-forest font-medium truncate">
+                            <?= e(t('doctorShortName')) ?>
+                            <span class="hidden sm:inline text-stone-300 mx-0.5">•</span>
+                            <span class="hidden sm:inline text-terracotta"><?= e(t('badgeRegShort')) ?></span>
+                        </span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 font-heading font-medium text-sm xl:text-[15px] text-gray-700">
+                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 font-heading font-medium text-sm xl:text-[15px] text-gray-700 shrink-0">
                     <a href="<?= e(page_url('home')) ?>" class="nav-link <?= $activePage === 'home' ? 'active' : '' ?> hover:text-forest"><?= e(t('navHome')) ?></a>
                     <a href="<?= e(page_url('about')) ?>" class="nav-link <?= $activePage === 'about' ? 'active' : '' ?> hover:text-forest"><?= e(t('navAbout')) ?></a>
                     <a href="<?= e(page_url('services')) ?>" class="nav-link <?= $activePage === 'services' ? 'active' : '' ?> hover:text-forest"><?= e(t('navServices')) ?></a>
@@ -209,33 +213,33 @@ if (!empty($extraJsonLd) && is_array($extraJsonLd)) {
                 </nav>
 
                 <!-- Right Actions -->
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <?php if ($isStatic):
                         $staticFile = ($activePage === 'home' ? 'index' : $activePage) . '.html';
                     ?>
                         <a href="<?= e(is_bn() ? 'en/' . $staticFile : '../' . $staticFile) ?>"
-                           class="inline-flex items-center gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
-                            <i class="fa-solid fa-globe text-sm"></i>
+                           class="inline-flex items-center gap-1 sm:gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-all shadow-sm">
+                            <i class="fa-solid fa-globe text-xs sm:text-sm"></i>
                             <span><?= is_bn() ? 'EN' : 'বাংলা' ?></span>
                         </a>
                     <?php else: ?>
                         <a href="<?= e(lang_switch_url(is_bn() ? 'en' : 'bn')) ?>"
                            aria-label="Switch Language"
-                           class="inline-flex items-center gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all shadow-sm">
-                            <i class="fa-solid fa-globe text-sm"></i>
+                           class="inline-flex items-center gap-1 sm:gap-1.5 bg-brandBlue-soft hover:bg-brandBlue hover:text-white text-brandBlue border border-brandBlue/25 font-heading font-semibold text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-all shadow-sm">
+                            <i class="fa-solid fa-globe text-xs sm:text-sm"></i>
                             <span><?= is_bn() ? 'EN' : 'বাংলা' ?></span>
                         </a>
                     <?php endif; ?>
 
                     <a href="<?= e(page_url('appointment')) ?>"
-                       class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                       class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('navCta')) ?></span>
                     </a>
 
                     <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                            class="lg:hidden p-2 rounded-xl text-forest hover:bg-mint transition-colors">
-                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                            class="lg:hidden p-1.5 sm:p-2 rounded-lg text-forest hover:bg-mint transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl sm:text-2xl"></i>
                     </button>
                 </div>
             </div>

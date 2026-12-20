@@ -12,17 +12,16 @@ $timeSlots      = get_time_slots();
 $services       = get_services_catalog();
 $fees           = clinic_cfg('fees', CLINIC_CONFIG['fees']);
 ?>
-<div class="bg-white rounded-3xl shadow-xl border border-brandBlue/20 overflow-hidden">
-    <div class="bg-gradient-to-r from-forest-dark via-forest to-brandBlue-dark text-white p-6 sm:p-8 text-center border-b-4 border-terracotta">
-        <span class="inline-flex items-center gap-2 bg-white/15 text-terracotta-light text-xs font-heading font-semibold px-3 py-1 rounded-full mb-2">
-            <i class="fa-solid fa-ticket"></i>
-            <span><?= is_bn() ? 'তাৎক্ষণিক ডিজিটাল সিরিয়াল টোকেন' : 'Instant Digital Serial Token' ?></span>
-        </span>
+<div id="hhc-booking-card" class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+    <div class="bg-forest-dark text-white p-5 sm:p-8 text-center border-b-4 border-terracotta">
+        <p class="text-xs font-heading font-semibold uppercase tracking-wider text-terracotta-light mb-1.5">
+            <?= is_bn() ? 'অনলাইন অ্যাপয়েন্টমেন্ট ফরম' : 'Online Appointment Form' ?>
+        </p>
         <h2 class="text-2xl sm:text-3xl font-heading font-bold"><?= e(t('appHeading')) ?></h2>
         <p class="text-mint/90 text-sm mt-1.5 max-w-xl mx-auto"><?= e(t('appSub')) ?></p>
     </div>
 
-    <div class="p-6 sm:p-8 lg:p-10">
+    <div class="p-4 sm:p-8 lg:p-10">
         <form id="hhc-booking-form" action="<?= e(page_url('appointment')) ?>" method="POST" class="space-y-5">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="action" value="book_appointment">

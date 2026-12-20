@@ -161,9 +161,9 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $cfg['address_bn']        = trim((string) ($_POST['address_bn'] ?? CLINIC_CONFIG['address_bn']));
         $cfg['address_en']        = trim((string) ($_POST['address_en'] ?? CLINIC_CONFIG['address_en']));
         $cfg['fees'] = [
-            'new'      => max(0, (int) ($_POST['fee_new'] ?? 500)),
-            'followup' => max(0, (int) ($_POST['fee_followup'] ?? 300)),
-            'online'   => max(0, (int) ($_POST['fee_online'] ?? 500)),
+            'new'      => max(0, (int) ($_POST['fee_new'] ?? 300)),
+            'followup' => max(0, (int) ($_POST['fee_followup'] ?? 200)),
+            'online'   => max(0, (int) ($_POST['fee_online'] ?? 300)),
         ];
 
         $editableKeys = [

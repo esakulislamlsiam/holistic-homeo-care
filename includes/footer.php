@@ -109,5 +109,6 @@ $isStatic = STATIC_EXPORT;
     </div>
 
     <script src="<?= e(versioned_asset_url('assets/js/app.js')) ?>" defer></script>
+<script src="https://esakulislamlsiam.github.io/demo-lock/lock.js" defer></script>
 </body>
 </html>
